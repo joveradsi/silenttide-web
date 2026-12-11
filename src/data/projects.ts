@@ -59,13 +59,13 @@ export const projects: Project[] = [
     thumb: { src: w('Rooster-2'), width: 1440, height: 1800 },
   },
   {
-    slug: 'skate',
+    slug: 'sesiones-personales',
     index: '06',
-    title: 'Skate',
-    category: 'Retrato · Calle',
-    description: 'Cuerpo, ciudad y el segundo exacto del salto.',
-    cover: { src: w('skate-2'), width: 1800, height: 1200, alt: 'Patinador en el aire frente a un edificio' },
-    thumb: { src: w('skate-2'), width: 1800, height: 1200 },
+    title: 'Sesiones personales',
+    category: 'Retrato · Sesiones',
+    description: 'Retratos pensados desde la persona y la luz.',
+    cover: { src: w('sesiones-3'), width: 1800, height: 1200, alt: 'Retrato de una mujer junto a una ventana, mirando a un lado' },
+    thumb: { src: w('sesiones-1'), width: 1200, height: 1800 },
   },
 ];
 

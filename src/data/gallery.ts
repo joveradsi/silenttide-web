@@ -56,21 +56,31 @@ export const gallery: Record<string, { src: string; width: number; height: numbe
       "height": 1200
     }
   ],
-  "skate": [
+  "sesiones-personales": [
     {
-      "src": "/media/work/skate-1.webp",
-      "width": 1800,
-      "height": 1013
+      "src": "/media/work/sesiones-1.webp",
+      "width": 1200,
+      "height": 1800
     },
     {
-      "src": "/media/work/skate-2.webp",
+      "src": "/media/work/sesiones-2.webp",
+      "width": 1013,
+      "height": 1800
+    },
+    {
+      "src": "/media/work/sesiones-4.webp",
+      "width": 1013,
+      "height": 1800
+    },
+    {
+      "src": "/media/work/sesiones-3.webp",
       "width": 1800,
       "height": 1200
     },
     {
-      "src": "/media/work/skate-3.webp",
-      "width": 1800,
-      "height": 1013
+      "src": "/media/work/sesiones-5.webp",
+      "width": 1013,
+      "height": 1800
     }
   ],
   "tattoo": [
