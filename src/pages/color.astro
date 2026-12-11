@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import { colorPairs } from '../data/color';
+import { presets } from '../data/presets';
 ---
 <Site title="Color — SILENTTIDE" description="Dos años dedicado al color: cómo cambia una imagen cuando el color se trabaja con intención. Antes y después de proyectos reales.">
   <section class="page-hero" aria-labelledby="t">
@@ -32,6 +33,34 @@ import { colorPairs } from '../data/color';
       </ul>
     </div>
   </section>
+  <section class="shop" id="presets" aria-labelledby="shop-t">
+    <div class="wrap">
+      <p class="eyebrow">Presets</p>
+      <h2 id="shop-t">The colors <em>I use.</em></h2>
+      <p class="lead">Los looks con los que trabajo, listos para usar en tus propios proyectos. Descarga digital, sin suscripción.</p>
+      <ul class="shop__list">
+        {presets.map((p) => (
+          <li class="product reveal">
+            <BeforeAfter before={p.before} after={p.after} width={p.width} height={p.height} alt={p.alt} />
+            <div class="product__body">
+              <p class="product__kind">{p.kind}</p>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <ul class="product__inc">{p.includes.map((i) => <li>{i}</li>)}</ul>
+              <p class="product__works"><strong>Funciona en:</strong> {p.works}</p>
+              <div class="product__buy">
+                {p.price && <span class="product__price">{p.price}</span>}
+                {p.buyUrl
+                  ? <a class="btn-link" href={p.buyUrl} rel="noopener">Comprar →</a>
+                  : <span class="product__soon">Próximamente</span>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="shop__note">Más presets .cube se irán sumando. Pago seguro y descarga inmediata.</p>
+    </div>
+  </section>
   <section class="next"><div class="wrap">
     <a class="btn-link" href="/portfolio/">Ver el portfolio →</a>
     <a class="btn-link" href="/profesional/#contacto">Hablemos de tu proyecto →</a>
@@ -52,6 +81,22 @@ import { colorPairs } from '../data/color';
   .pair__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.75rem; }
   .pair__cap strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
   .pair__cap span { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .shop { padding-bottom: var(--section); }
+  .shop h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4, var(--step-3)); line-height: 1; }
+  .shop__list { display: grid; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .product { display: grid; gap: 1.5rem 3rem; align-items: center; }
+  .product :global(.ba) { max-width: 28rem; }
+  .product__body { display: grid; gap: 0.9rem; max-width: 34rem; color: var(--text-muted); }
+  .product__kind { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .product h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1; color: var(--text); }
+  .product__inc { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
+  .product__inc li::before { content: '— '; color: var(--accent); }
+  .product__works { font-size: var(--step--1); }
+  .product__buy { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+  .product__price { font-family: var(--font-display); font-size: var(--step-2); color: var(--text); }
+  .product__soon { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid currentColor; padding: 0.6rem 1rem; }
+  .shop__note { margin-top: 2rem; font-size: var(--step--1); color: var(--text-muted); }
+  @media (min-width: 52rem) { .product { grid-template-columns: 1fr 1fr; } .product:nth-child(even) .product__body { order: -1; } }
   .next { padding-bottom: var(--section); }
   .next .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
 </style>
