@@ -10,12 +10,12 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
 <Site title="Presets de color — SILENTTIDE" description="Urban (LUT .cube) y Tide (PowerGrades para DaVinci Resolve): los looks con los que trabajo, con antes y después de proyectos reales.">
   <section class="store" aria-labelledby="t">
     <div class="wrap store__grid">
+      {colorPortrait.src && <img class="store__photo" src={colorPortrait.src} width={colorPortrait.width} height={colorPortrait.height} alt={colorPortrait.alt} />}
       <div class="store__intro">
         <p class="eyebrow">Presets</p>
-        <h1 id="t">The colors <em>I use.</em></h1>
+        <h1 id="t">Los colores que <em>uso.</em></h1>
         <p class="lead">Llevo dos años dedicado de lleno al color. Aquí están los looks con los que trabajo, listos para usar en tus propios proyectos. Descarga digital, sin suscripción.</p>
       </div>
-      {colorPortrait.src && <img class="store__photo" src={colorPortrait.src} width={colorPortrait.width} height={colorPortrait.height} alt={colorPortrait.alt} />}
     </div>
   </section>
 
@@ -54,7 +54,6 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
 
   <section class="demo" aria-labelledby="urban-t">
     <div class="wrap">
-      <p class="eyebrow">Urban</p>
       <h2 id="urban-t" class="demo__h">Urban, <em>antes y después.</em></h2>
       <ul class="pairs__list">
         {urban.map((c) => (
@@ -70,8 +69,7 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
   {tideVideos.length > 0 && (
     <section class="demo" aria-labelledby="tide-t">
       <div class="wrap">
-        <p class="eyebrow">Tide</p>
-        <h2 id="tide-t" class="demo__h">Tide, <em>en movimiento.</em></h2>
+          <h2 id="tide-t" class="demo__h">Tide, <em>en movimiento.</em></h2>
         <ul class="pairs__list">
           {tideVideos.map((v) => <li class="pair reveal"><VideoCompare {...v} /><p class="pair__cap"><strong>{v.label}</strong></p></li>)}
         </ul>
@@ -82,7 +80,7 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
   <section class="demo" aria-labelledby="more-t">
     <div class="wrap">
       <p class="eyebrow">Color</p>
-      <h2 id="more-t" class="demo__h">The same frame, <em>read again.</em></h2>
+      <h2 id="more-t" class="demo__h">El mismo plano, <em>leído de nuevo.</em></h2>
       <p class="lead">El color no es un filtro al final: es parte de cómo cuento la historia. Más comparaciones de proyectos reales, trabajadas en DaVinci Resolve.</p>
       <ul class="pairs__list">
         {others.map((c) => (
@@ -102,11 +100,10 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
 
 <style>
   .store { padding-top: clamp(7rem, 14vw, 10rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
-  .store__grid { display: grid; gap: 2.5rem; align-items: end; }
-  .store h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-5, var(--step-4, var(--step-3))); line-height: 0.95; }
-  .lead { margin-top: 1.5rem; max-width: 34rem; color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; }
-  .store__photo { width: min(100%, 10rem); aspect-ratio: 1; height: auto; object-fit: cover; object-position: center; border: 3px solid #f2ede4; box-sizing: border-box; border-radius: 50%; justify-self: center; margin-inline: auto; }
-  @media (min-width: 52rem) { .store__grid { grid-template-columns: 1.3fr 0.8fr; } }
+  .store__grid { display: grid; gap: 1.75rem; justify-items: start; }
+  .store h1 { font-size: var(--step-title); line-height: 1.02; letter-spacing: 0.01em; }
+  .lead { margin-top: 1.25rem; max-width: 36rem; color: var(--text); font-family: var(--font-ui); font-size: var(--step-lead); line-height: 1.5; }
+  .store__photo { width: 8rem; aspect-ratio: 1; height: auto; object-fit: cover; object-position: center; border: 3px solid #f2ede4; box-sizing: border-box; border-radius: 50%; }
   .picker { padding-bottom: var(--section); }
   .picker__tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
   .picker__tab { background: none; color: var(--text-muted); border: 1px solid var(--line, #ffffff33); padding: 0.6rem 1.4rem; font: inherit; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
@@ -118,7 +115,7 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
   .product__media img { width: 100%; max-width: 26rem; height: auto; display: block; margin-inline: auto; }
   .product__body { display: grid; gap: 0.9rem; max-width: 34rem; color: var(--text-muted); }
   .product__kind { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-  .product h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4, var(--step-3)); line-height: 1; color: var(--text); }
+  .product h2 { font-size: var(--step-title); line-height: 1; color: var(--text); }
   .product__inc { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
   .product__inc li::before { content: '— '; color: var(--accent); }
   .product__works { font-size: var(--step--1); }
@@ -130,7 +127,7 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
   .shop__note { margin-top: 1.25rem; font-size: var(--step--1); color: var(--text-muted); }
   @media (min-width: 52rem) { .product { grid-template-columns: 1fr 1fr; } }
   .demo { padding-bottom: var(--section); }
-  .demo__h { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1.05; margin-bottom: 0.5rem; }
+  .demo__h { font-family: var(--font-display); font-weight: 400; font-size: var(--step-title); line-height: 1.05; letter-spacing: 0.005em; margin-bottom: 0.5rem; }
   .pairs__list { align-items: start; display: grid; gap: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem); grid-template-columns: 1fr; margin-top: clamp(1.5rem, 4vw, 2.5rem); }
   @media (min-width: 48rem) { .pairs__list { grid-template-columns: repeat(2, 1fr); } }
   .pair :global(.ba), .pair :global(.vc) { max-width: none; }
@@ -138,13 +135,11 @@ const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
   .pair__cap strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
   .pair__cap span { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .shop { padding-bottom: var(--section); }
-  .shop h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4, var(--step-3)); line-height: 1; }
   .shop__list { display: grid; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(2rem, 5vw, 3.5rem); }
   .product { display: grid; gap: 1.5rem 3rem; align-items: center; }
   .product :global(.ba) { max-width: 28rem; }
   .product__body { display: grid; gap: 0.9rem; max-width: 34rem; color: var(--text-muted); }
   .product__kind { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-  .product h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1; color: var(--text); }
   .product__inc { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
   .product__inc li::before { content: '— '; color: var(--accent); }
   .product__works { font-size: var(--step--1); }
