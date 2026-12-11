@@ -1,0 +1,39 @@
+/* SILENTTIDE design tokens. Edit values here; components only use semantic variables. */
+:root {
+  /* Color: primitives */
+  --ink: #0a0a0a;
+  --charcoal: #161616;
+  --paper: #efeae2;
+  --stone: #8c8a85;
+  --tide: #6f9c98;
+
+  /* Color: semantic */
+  --bg: var(--ink);
+  --surface: var(--charcoal);
+  --text: var(--paper);
+  --text-muted: var(--stone);
+  --accent: var(--tide);
+  --line: rgb(239 234 226 / 0.14);
+
+  /* Type */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-ui: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --step-2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --step-3: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  --step-hero: clamp(3.5rem, 1rem + 11vw, 12rem);
+
+  /* Space and layout */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(5rem, 12vw, 11rem);
+  --max: 96rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-fast: 160ms;
+  --t-reveal: 800ms;
+  --t-intro: 900ms;
+}

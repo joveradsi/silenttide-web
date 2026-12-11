@@ -1,0 +1,48 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/inter/index.css';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'SILENTTIDE — Fotografía, cinematografía y dirección creativa',
+  description = 'SILENTTIDE es un estudio independiente de fotografía, cinematografía y dirección creativa en Costa Rica. Cada encuadre tiene una razón.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/media/hero/hero-poster.webp', Astro.site).href;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SILENTTIDE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/png" href="/brand/logo-white.png" />
+    <script is:inline>
+      // Decide before first paint whether the intro plays (no flash, no layout shift).
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('st-intro') === '1'; } catch (e) {}
+        if (!seen) d.setAttribute('data-intro', reduce ? 'reduced' : 'on');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>
