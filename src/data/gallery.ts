@@ -54,16 +54,6 @@ export const gallery: Record<string, { src: string; width: number; height: numbe
       "src": "/media/work/eventos-2.webp",
       "width": 1800,
       "height": 1200
-    },
-    {
-      "src": "/media/work/eventos-3.webp",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/work/eventos-4.webp",
-      "width": 1200,
-      "height": 1800
     }
   ],
   "skate": [

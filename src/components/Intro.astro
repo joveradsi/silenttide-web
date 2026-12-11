@@ -16,11 +16,7 @@
     data-src-sm="/media/hero/hero-720.mp4"
   ></video>
   <div class="intro__shade"></div>
-  <div class="intro__center">
-    <img class="intro__logo" src="/brand/logo-white.png" width="350" height="250" alt="SILENTTIDE" />
-    <p class="intro__word">SILENTTIDE</p>
-  </div>
-  <button class="intro__enter" type="button" id="intro-enter">Entrar · Enter</button>
+  <button class="intro__enter" type="button" id="intro-enter">Entrar</button>
 </div>
 
 <style>
@@ -33,9 +29,9 @@
   .intro__center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem; text-align: center; }
   .intro__logo { width: clamp(5.5rem, 14vw, 9rem); height: auto; opacity: 0; transform: scale(0.96); animation: logo-in 1400ms var(--ease-out) 400ms forwards; }
   .intro__word { font-size: var(--step--1); letter-spacing: 0.5em; padding-left: 0.5em; opacity: 0; animation: fade-in 1200ms var(--ease-out) 1000ms forwards; }
-  .intro__enter { position: absolute; bottom: clamp(1.5rem, 5vh, 3rem); left: 50%; transform: translateX(-50%); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.85rem 1.6rem; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; opacity: 0; animation: fade-in 800ms var(--ease-out) 1800ms forwards; transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
+  .intro__enter { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 1rem 2.4rem; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; opacity: 0; animation: fade-in 1000ms var(--ease-out) 800ms forwards; transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
   .intro__enter:hover { border-color: var(--text); background: rgb(239 234 226 / 0.08); }
-  .intro__enter:active { transform: translateX(-50%) scale(0.97); }
+  .intro__enter:active { transform: translate(-50%, -50%) scale(0.97); }
   @keyframes logo-in { to { opacity: 1; transform: none; } }
   @keyframes fade-in { to { opacity: 1; } }
 
@@ -46,7 +42,7 @@
   :global([data-intro='reduced']) .intro { background: var(--ink) url('/media/hero/hero-poster.webp') center / cover no-repeat; }
   @media (prefers-reduced-motion: reduce) {
     .intro__logo, .intro__word, .intro__enter { animation: none; opacity: 1; transform: none; }
-    .intro__enter { transform: translateX(-50%); }
+    .intro__enter { transform: translate(-50%, -50%); }
   }
 </style>
 

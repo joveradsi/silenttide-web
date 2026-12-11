@@ -9,7 +9,7 @@ import Site from '../layouts/Site.astro';
         <h1 id="t">Direction before the <em>camera.</em></h1>
       </div>
       <figure class="portrait">
-        <img src="/media/me/me-1.webp" width="1400" height="1804" alt="Joshua Madriz sentado con una cámara de cine en las manos" fetchpriority="high" />
+        <img src="/media/me/me-a.webp" width="1600" height="900" alt="Joshua Madriz con su cámara de cine al aire libre" fetchpriority="high" />
       </figure>
     </div>
   </section>
@@ -27,11 +27,18 @@ import Site from '../layouts/Site.astro';
       </ul>
     </div>
   </section>
-  <section class="behind" aria-label="Detrás de cámara">
-    <div class="wrap behind__grid">
-      <figure class="reveal"><img src="/media/me/me-2.webp" width="1400" height="2100" alt="Joshua Madriz sentado con una cámara, mirando por el visor" loading="lazy" decoding="async" /></figure>
-      <figure class="reveal"><img src="/media/me/me-4.webp" width="1400" height="788" alt="Joshua Madriz fotografiando entre árboles" loading="lazy" decoding="async" /></figure>
-      <figure class="reveal"><img src="/media/me/me-3.webp" width="1400" height="788" alt="Joshua Madriz en blanco y negro con su cámara y mochila" loading="lazy" decoding="async" /></figure>
+  <section class="behind" aria-labelledby="bh">
+    <div class="wrap">
+      <p class="eyebrow reveal">Behind the camera</p>
+      <h2 id="bh" class="behind__title reveal">Detrás de cámaras.</h2>
+      <div class="behind__grid">
+        <figure class="reveal b-wide"><img src="/media/me/bts-a.webp" width="1600" height="900" alt="Rodaje en una clínica dental: luces, trípode y cámara montados" loading="lazy" decoding="async" /></figure>
+        <figure class="reveal b-tall"><img src="/media/me/bts-c.webp" width="1200" height="1600" alt="Montando una cámara sobre trípode durante una sesión en un local" loading="lazy" decoding="async" /></figure>
+        <figure class="reveal b-tall"><img src="/media/me/bts-e.webp" width="1219" height="1600" alt="Joshua Madriz revisando la cámara en un set" loading="lazy" decoding="async" /></figure>
+        <figure class="reveal b-wide"><img src="/media/me/bts-b.webp" width="1600" height="738" alt="Set de grabación dentro de un estudio de tatuajes" loading="lazy" decoding="async" /></figure>
+        <figure class="reveal b-wide"><img src="/media/me/me-b.webp" width="1600" height="900" alt="Joshua Madriz en blanco y negro con su cámara y mochila" loading="lazy" decoding="async" /></figure>
+        <figure class="reveal b-tall"><img src="/media/me/bts-d.webp" width="1063" height="1600" alt="Preparando una toma en un restaurante" loading="lazy" decoding="async" /></figure>
+      </div>
     </div>
   </section>
   <section class="next"><div class="wrap">
@@ -52,15 +59,19 @@ import Site from '../layouts/Site.astro';
   @media (min-width: 60rem) { .body__grid { grid-template-columns: 1.2fr 1fr; } }
   .hero2 { display: grid; gap: 2.5rem 4rem; align-items: end; }
   .portrait { max-width: 26rem; overflow: hidden; background: var(--surface); }
-  .portrait img { width: 100%; height: auto; display: block; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% center; display: block; }
   @media (min-width: 60rem) { .hero2 { grid-template-columns: 1.3fr 1fr; } .portrait { justify-self: end; } }
   .behind { padding-bottom: var(--section); }
-  .behind__grid { display: grid; gap: clamp(0.5rem, 1.5vw, 1rem); }
+  .behind__title { font-size: var(--step-3); margin-bottom: 2rem; }
+  .behind__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); }
   .behind__grid figure { overflow: hidden; background: var(--surface); }
   .behind__grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .b-wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .b-tall { aspect-ratio: 4 / 5; }
   @media (min-width: 48rem) {
-    .behind__grid { grid-template-columns: 1fr 1.4fr; grid-template-rows: auto auto; }
-    .behind__grid figure:first-child { grid-row: span 2; }
+    .behind__grid { grid-template-columns: repeat(6, 1fr); }
+    .b-wide { grid-column: span 4; aspect-ratio: 16 / 10; }
+    .b-tall { grid-column: span 2; }
   }
   .next { padding-bottom: var(--section); }
   .next .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
