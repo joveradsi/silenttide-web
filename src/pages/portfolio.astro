@@ -1,21 +1,59 @@
 ---
 import Site from '../layouts/Site.astro';
-import WorkGrid from '../components/WorkGrid.astro';
 import { projects } from '../data/projects';
+import { gallery } from '../data/gallery';
 ---
-<Site title="Portfolio — SILENTTIDE" description="Trabajo seleccionado de SILENTTIDE: fotografía, video, eventos y producción desde Costa Rica.">
+<Site title="Portfolio — SILENTTIDE" description="Fotografías de proyectos realizados por SILENTTIDE: tattoo, real estate, eventos, producción y deporte desde Costa Rica.">
   <section class="page-hero" aria-labelledby="t">
     <div class="wrap">
       <p class="eyebrow">Portfolio</p>
       <h1 id="t">Seen, not <em>explained.</em></h1>
-      <p class="lead">Una selección de proyectos recientes. Cada uno merece su propia historia; las iré contando aquí, de a uno.</p>
+      <p class="lead">Fotografías de proyectos realizados. Cada serie, tal como la entregué.</p>
+      <ul class="jump" aria-label="Ir a un proyecto">
+        {projects.map((p) => <li><a href={`#${p.slug}`}>{p.title}</a></li>)}
+      </ul>
     </div>
   </section>
-  <section class="list" aria-label="Proyectos">
-    <div class="wrap"><WorkGrid items={projects} /></div>
-  </section>
+  {projects.map((p) => (
+    <section class="project" id={p.slug} aria-labelledby={`h-${p.slug}`}>
+      <div class="wrap">
+        <header class="project__head">
+          <span class="project__n">{p.index}</span>
+          <h2 id={`h-${p.slug}`}>{p.title}</h2>
+          <p class="project__c">{p.category}</p>
+          <p class="project__d">{p.description}</p>
+        </header>
+        <ul class="shots">
+          {gallery[p.slug].map((g, i) => (
+            <li class={`shot reveal ${g.width >= g.height ? 'shot--land' : 'shot--port'}`}>
+              <img src={g.src} width={g.width} height={g.height} alt={`${p.title}, fotografía ${i + 1}`} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <section class="next"><div class="wrap"><a class="btn-link" href="/profesional/#contacto">¿Tienes un proyecto? Escríbeme →</a></div></section>
 </Site>
 
 <style>
-  .list { padding-bottom: var(--section); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 2rem; }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); transition: color var(--t-fast) var(--ease-out); }
+  .jump a:hover { color: var(--accent); }
+  .project { padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+  .project__head { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .project__n { grid-row: span 3; font-size: var(--step--1); letter-spacing: 0.16em; color: var(--text-muted); }
+  .project h2 { font-size: var(--step-3); }
+  .project__c { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .project__d { color: var(--text-muted); max-width: 32rem; }
+  .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); }
+  .shot { overflow: hidden; background: var(--surface); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot--land { grid-column: span 6; aspect-ratio: 3 / 2; }
+  .shot--port { grid-column: span 3; aspect-ratio: 4 / 5; }
+  @media (min-width: 56rem) {
+    .shot--land { grid-column: span 4; }
+    .shot--port { grid-column: span 2; aspect-ratio: 4 / 5; }
+  }
+  .next { padding-block: var(--section); }
 </style>

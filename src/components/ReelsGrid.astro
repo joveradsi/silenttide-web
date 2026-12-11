@@ -1,0 +1,54 @@
+---
+import { reels } from '../data/projects';
+---
+<ul class="reels">
+  {reels.map((r) => (
+    <li class="reel reveal">
+      <figure>
+        <div class="reel__media">
+          <video muted loop playsinline preload="none" poster={`${r.src}.webp`} width="720" height="1280" aria-label={`Video: ${r.title}`}>
+            <source src={`${r.src}.mp4`} type="video/mp4" />
+          </video>
+          <button class="reel__play" type="button" aria-label={`Reproducir ${r.title}`}><span aria-hidden="true">▶</span></button>
+        </div>
+        <figcaption><span class="reel__t">{r.title}</span><span class="reel__c">{r.category}</span></figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .reels { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.75rem, 2vw, 1.5rem); max-width: 66rem; }
+  @media (min-width: 56rem) { .reels { grid-template-columns: repeat(3, 1fr); } }
+  figure { display: grid; gap: 0.6rem; }
+  .reel__media { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--surface); }
+  video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reel__play { position: absolute; inset: 0; display: grid; place-items: center; background: none; border: 0; color: var(--text); cursor: pointer; opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+  .reel__play span { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: rgb(10 10 10 / 0.6); border: 1px solid var(--line); font-size: 0.9rem; padding-left: 0.2rem; }
+  .reel[data-paused='true'] .reel__play { opacity: 1; }
+  figcaption { display: grid; gap: 0.1rem; }
+  .reel__t { font-family: var(--font-display); font-size: var(--step-1); line-height: 1; }
+  .reel__c { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+</style>
+
+<script>
+  // Los videos se reproducen mudos en bucle solo cuando están en pantalla.
+  // Con movimiento reducido o ahorro de datos quedan en pausa con un botón de reproducir.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = (navigator as any).connection;
+  const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+  const auto = !reduce && !saver;
+  document.querySelectorAll<HTMLElement>('.reel').forEach((card) => {
+    const v = card.querySelector('video') as HTMLVideoElement;
+    const btn = card.querySelector('.reel__play') as HTMLButtonElement;
+    const sync = () => { card.dataset.paused = String(v.paused); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    btn.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+    v.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+    if (auto && 'IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }), { threshold: 0.4 }).observe(card);
+    }
+  });
+</script>
