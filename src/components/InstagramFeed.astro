@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+<section class="ig" aria-labelledby="ig-title" data-feed={site.instagramFeedUrl} hidden>
+  <div class="wrap">
+    <div class="ig__head">
+      <h2 id="ig-title" class="ig__title">Último en Instagram</h2>
+      <a class="ig__link" href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle} ↗</a>
+    </div>
+    <ul class="ig__grid" id="ig-grid" hidden></ul>
+  </div>
+</section>
+
+<style>
+  .ig { padding-block: clamp(3rem, 7vw, 5rem) 1.5rem; border-top: 1px solid var(--line); }
+  .ig__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+  .ig__title { font-size: var(--step-1); }
+  .ig__link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); transition: color var(--t-fast) var(--ease-out); }
+  .ig__link:hover { color: var(--text); }
+  .ig__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); }
+  @media (min-width: 40rem) { .ig__grid { grid-template-columns: repeat(4, 1fr); } }
+  .ig__grid :global(li) { aspect-ratio: 1; overflow: hidden; background: var(--surface); }
+  .ig__grid :global(a) { display: block; width: 100%; height: 100%; }
+  .ig__grid :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out), opacity var(--t-fast) var(--ease-out); }
+  @media (hover: hover) { .ig__grid :global(a:hover img) { transform: scale(1.04); } }
+</style>
+
+<script>
+  // Feed JSON (e.g. Behold) -> latest 4 posts. If there is no feed or it fails, only the profile link stays.
+  const root = document.querySelector<HTMLElement>('.ig');
+  const grid = document.getElementById('ig-grid');
+  const url = root?.dataset.feed;
+  if (root && grid && url) {
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        const posts = (Array.isArray(data) ? data : data.posts || []).slice(0, 4);
+        if (!posts.length) return;
+        for (const p of posts) {
+          const src = p.thumbnailUrl || p.sizes?.medium?.mediaUrl || p.mediaUrl;
+          if (!src || !p.permalink) continue;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
+          const img = document.createElement('img');
+          img.src = src; img.loading = 'lazy'; img.decoding = 'async'; img.width = 640; img.height = 640;
+          img.alt = (p.caption || 'Publicación de Instagram').toString().slice(0, 110);
+          a.append(img); li.append(a); grid.append(li);
+        }
+        if (grid.children.length) { grid.hidden = false; root.hidden = false; }
+      })
+      .catch(() => {});
+  }
+</script>

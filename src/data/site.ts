@@ -1,0 +1,16 @@
+export const site = {
+  email: 'contact@silenttide.net',
+  instagram: 'https://www.instagram.com/silenttide_/',
+  instagramHandle: '@silenttide_',
+  // Pega aquí la URL JSON del feed (p. ej. de Behold) para mostrar los últimos 4 posts de Instagram en el pie.
+  // Mientras esté vacía, el pie muestra solo el enlace a Instagram.
+  instagramFeedUrl: '',
+};
+
+export const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
+  { href: '/profesional/', label: 'Profesional' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/profesional/#contacto', label: 'Contacto' },
+];

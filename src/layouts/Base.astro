@@ -4,10 +4,11 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/inter/index.css';
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string }
+interface Props { title?: string; description?: string; intro?: boolean }
 const {
   title = 'SILENTTIDE — Fotografía, cinematografía y dirección creativa',
-  description = 'SILENTTIDE es un estudio independiente de fotografía, cinematografía y dirección creativa en Costa Rica. Cada encuadre tiene una razón.',
+  description = 'SILENTTIDE es mi marca: fotografía, cinematografía y dirección creativa desde Costa Rica. Cada encuadre tiene una razón.',
+  intro = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/media/hero/hero-poster.webp', Astro.site).href;
@@ -29,7 +30,7 @@ const ogImage = new URL('/media/hero/hero-poster.webp', Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" type="image/png" href="/brand/logo-white.png" />
-    <script is:inline>
+    <script is:inline define:vars={{ INTRO: intro }}>
       // Decide before first paint whether the intro plays (no flash, no layout shift).
       (function () {
         var d = document.documentElement;
@@ -37,7 +38,7 @@ const ogImage = new URL('/media/hero/hero-poster.webp', Astro.site).href;
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         var seen = false;
         try { seen = sessionStorage.getItem('st-intro') === '1'; } catch (e) {}
-        if (!seen) d.setAttribute('data-intro', reduce ? 'reduced' : 'on');
+        if (INTRO && !seen) d.setAttribute('data-intro', reduce ? 'reduced' : 'on');
       })();
     </script>
   </head>
