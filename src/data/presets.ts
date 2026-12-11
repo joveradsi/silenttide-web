@@ -1,4 +1,4 @@
-// Tienda de presets. Cuando exista la tienda en Lemon Squeezy, pega aquí el link de compra (buyUrl) y el precio.
+// Tienda de presets. Cuando exista la tienda (Payhip o Gumroad), pega aquí el link de compra (buyUrl) y el precio.
 // Mientras buyUrl esté vacío, el botón muestra "Próximamente" y no lleva a ningún lado.
 export interface Preset {
   slug: string; name: string; kind: string; blurb: string; includes: string[];
