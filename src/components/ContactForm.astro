@@ -1,8 +1,9 @@
 ---
-// Prototype: builds an email to contact@silenttide.net in the visitor's mail app.
-// A server-side form (Cloudflare Pages Function) replaces this once email sending is set up.
+// Envía el mensaje con Web3Forms si site.formAccessKey está configurada; si no, abre la app de correo (mailto).
+import { site } from '../data/site';
 ---
-<form class="form" id="contact-form" novalidate>
+<form class="form" id="contact-form" novalidate data-key={site.formAccessKey} data-email={site.email}>
+  <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
   <div class="field">
     <label for="cf-name">Nombre</label>
     <input id="cf-name" name="name" type="text" autocomplete="name" required />
@@ -18,8 +19,8 @@
     <textarea id="cf-msg" name="message" rows="5" required></textarea>
     <p class="error" id="cf-msg-err" hidden>Cuéntame al menos una línea.</p>
   </div>
-  <button class="send" type="submit">Preparar mensaje</button>
-  <p class="note">Se abrirá tu app de correo con el mensaje listo para enviar a contact@silenttide.net.</p>
+  <button class="send" type="submit">{site.formAccessKey ? 'Enviar mensaje' : 'Preparar mensaje'}</button>
+  <p class="note" id="cf-note" role="status" aria-live="polite">{site.formAccessKey ? 'Te respondo en uno o dos días.' : `Se abrirá tu app de correo con el mensaje listo para enviar a ${site.email}.`}</p>
 </form>
 
 <style>
@@ -30,6 +31,8 @@
   textarea { resize: vertical; min-height: 7rem; }
   input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .send[disabled] { opacity: 0.6; cursor: progress; }
   .error { color: #e49b8f; font-size: var(--step--1); }
   .send { justify-self: start; min-height: 48px; padding: 0.9rem 1.8rem; background: var(--paper); color: var(--ink); border: 0; border-radius: 999px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: transform var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
   .send:hover { background: #fff; }
@@ -54,8 +57,25 @@
       if (fail && !bad) { (form.elements.namedItem(field) as HTMLElement).focus(); bad = true; }
     }
     if (bad) return;
-    const subject = encodeURIComponent(`Proyecto — ${name}`);
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-    window.location.href = `mailto:contact@silenttide.net?subject=${subject}&body=${body}`;
+    const key = form.dataset.key, to = form.dataset.email!;
+    const note = document.getElementById('cf-note') as HTMLElement;
+    if (!key) {
+      const subject = encodeURIComponent(`Proyecto — ${name}`);
+      const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      return;
+    }
+    const btn = form.querySelector('.send') as HTMLButtonElement;
+    btn.disabled = true; note.textContent = 'Enviando…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: key, subject: `Proyecto — ${name}`, from_name: 'silenttide.net', name, email, message, botcheck: (form.elements.namedItem('botcheck') as HTMLInputElement).value }),
+    }).then((r) => r.json()).then((d) => {
+      if (!d.success) throw new Error('fail');
+      form.reset(); note.textContent = 'Gracias, recibí tu mensaje. Te respondo pronto.'; btn.textContent = 'Enviado';
+    }).catch(() => {
+      btn.disabled = false; note.textContent = `No se pudo enviar. Escríbeme directo a ${to}.`;
+    });
   });
 </script>
