@@ -20,7 +20,7 @@
 </div>
 
 <style>
-  .intro { display: none; position: fixed; inset: 0; z-index: 90; background: var(--ink); overflow: hidden; transition: transform var(--t-intro) var(--ease-in-out); will-change: transform; }
+  .intro { display: none; position: fixed; inset: 0; z-index: 90; background: var(--ink) url('/media/hero/hero-poster.webp') center / cover no-repeat; overflow: hidden; transition: transform var(--t-intro) var(--ease-in-out); will-change: transform; }
   :global([data-intro]) .intro { display: block; }
   .intro.is-leaving { transform: translateY(-100%); }
   .intro__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1200ms var(--ease-out); }
@@ -59,6 +59,7 @@
     const video = intro.querySelector('video') as HTMLVideoElement;
     const conn = (navigator as any).connection;
     const saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+    video.muted = true;
     if (mode === 'on' && !saveData) {
       const small = matchMedia('(max-width: 767px)').matches;
       video.src = (small ? video.dataset.srcSm : video.dataset.srcLg) as string;
