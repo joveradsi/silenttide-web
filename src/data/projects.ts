@@ -7,6 +7,7 @@ export interface Project {
   category: string;
   description: string;
   cover: { src: string; width: number; height: number; alt: string };
+  thumb: { src: string; width: number; height: number };
 }
 
 const w = (f: string) => `/media/work/${f}.webp`;
@@ -19,6 +20,7 @@ export const projects: Project[] = [
     category: 'Fotografía · Video',
     description: 'El detalle de un oficio: manos, tinta y piel.',
     cover: { src: w('tatto-2'), width: 1800, height: 1192, alt: 'Tatuador con guantes negros trabajando sobre la piel' },
+    thumb: { src: w('tatto-1'), width: 1440, height: 1800 },
   },
   {
     slug: 'real-estate',
@@ -27,6 +29,7 @@ export const projects: Project[] = [
     category: 'Fotografía · Dron · Video',
     description: 'Espacios vistos desde adentro y desde el aire.',
     cover: { src: w('RealEstate-1'), width: 1800, height: 920, alt: 'Vista aérea de una casa con piscina rodeada de zonas verdes' },
+    thumb: { src: w('RealEstate-3'), width: 1200, height: 1800 },
   },
   {
     slug: 'transitarte-2026',
@@ -35,6 +38,7 @@ export const projects: Project[] = [
     category: 'Cobertura · Evento en vivo',
     description: 'Música en vivo, luz de escenario y público.',
     cover: { src: w('transitarte2026-1'), width: 1800, height: 1013, alt: 'Banda tocando en un escenario al aire libre' },
+    thumb: { src: w('transitarte2026-3'), width: 1440, height: 1800 },
   },
   {
     slug: 'eventos',
@@ -43,6 +47,7 @@ export const projects: Project[] = [
     category: 'Fotografía · Eventos',
     description: 'Noches y celebraciones, de la tarima a la mesa.',
     cover: { src: w('eventos-1'), width: 1800, height: 1200, alt: 'Entrada decorada de una fiesta temática con gárgolas' },
+    thumb: { src: w('eventos-1'), width: 1800, height: 1200 },
   },
   {
     slug: 'rooster',
@@ -51,14 +56,16 @@ export const projects: Project[] = [
     category: 'Producción · Campaña',
     description: 'Detrás de cámaras de una producción de movimiento y energía.',
     cover: { src: w('Rooster-1'), width: 1800, height: 1200, alt: 'Atleta en pleno salto sobre una pista al aire libre' },
+    thumb: { src: w('Rooster-2'), width: 1440, height: 1800 },
   },
   {
-    slug: 'skate',
+    slug: 'sesiones-personales',
     index: '06',
-    title: 'Skate',
-    category: 'Retrato · Calle',
-    description: 'Cuerpo, ciudad y el segundo exacto del salto.',
-    cover: { src: w('skate-2'), width: 1800, height: 1200, alt: 'Patinador en el aire frente a un edificio' },
+    title: 'Sesiones personales',
+    category: 'Retrato · Sesiones',
+    description: 'Retratos pensados desde la persona y la luz.',
+    cover: { src: w('sesiones-3'), width: 1800, height: 1200, alt: 'Retrato de una mujer junto a una ventana, mirando a un lado' },
+    thumb: { src: w('sesiones-1'), width: 1200, height: 1800 },
   },
 ];
 
@@ -70,4 +77,13 @@ export const services = [
   { name: 'Narrativa de marca', text: 'Lo que una marca quiere decir, traducido a imagen.' },
   { name: 'Color', text: 'Corrección y estilo de color para que cada plano pertenezca al mismo mundo.' },
   { name: 'Dirección creativa', text: 'Concepto, referencias y criterio visual de principio a fin.' },
+];
+
+export const reels = [
+  { slug: 'casas-modulares', title: 'Casas modulares', category: 'Real Estate', src: '/media/reels/casas-modulares' },
+  { slug: 'tattoo', title: 'Tattoo', category: 'Retrato · Oficio', src: '/media/reels/tattoo' },
+  { slug: 'rooster', title: 'Rooster', category: 'Anuncio', src: '/media/reels/rooster' },
+  { slug: 'skate', title: 'Skate', category: 'Deporte · Calle', src: '/media/reels/skate' },
+  { slug: 'barberia', title: 'Barbería', category: 'Contenido comercial', src: '/media/reels/barberia' },
+  { slug: 'avalon', title: 'Avalon', category: 'Bares · Ambiente', src: '/media/reels/avalon' },
 ];

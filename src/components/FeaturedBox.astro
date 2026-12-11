@@ -1,0 +1,43 @@
+---
+import { projects } from '../data/projects';
+---
+<div class="box">
+  <div class="box__head">
+    <p class="eyebrow">Trabajo seleccionado</p>
+    <a class="btn" href="/portfolio/">Ver fotografías de los proyectos <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="box__grid">
+    {projects.map((p, i) => (
+      <li class="tile reveal">
+        <a href={`/portfolio/#${p.slug}`} aria-label={`${p.title}, ver fotografías`}>
+          <img src={p.thumb.src} width={p.thumb.width} height={p.thumb.height} alt={p.cover.alt} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+          <span class="tile__cap"><span class="tile__n">{p.index}</span><span class="tile__t">{p.title}</span><span class="tile__c">{p.category}</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="box__foot">
+    <a class="btn btn--solid" href="/portfolio/">Ver el portfolio completo <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<style>
+  .box { background: var(--surface); border: 1px solid var(--line); padding: clamp(1rem, 3vw, 2.5rem); display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+  .box__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
+  .box__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); }
+  @media (min-width: 56rem) { .box__grid { grid-template-columns: repeat(3, 1fr); } }
+  .tile a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+  .tile a::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(10 10 10 / 0.8), transparent); pointer-events: none; }
+  .tile__cap { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.8rem; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; align-items: baseline; }
+  .tile__n { font-size: var(--step--1); letter-spacing: 0.16em; color: var(--text-muted); grid-row: span 2; }
+  .tile__t { font-family: var(--font-display); font-size: var(--step-1); line-height: 1; }
+  .tile__c { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  @media (max-width: 40rem) { .tile__c { display: none; } .tile__cap { left: 0.7rem; bottom: 0.6rem; } }
+  @media (hover: hover) { .tile a:hover img { transform: scale(1.04); } }
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding-inline: 1.25rem; border: 1px solid var(--line); font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn--solid { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .box__foot { display: flex; justify-content: center; }
+</style>

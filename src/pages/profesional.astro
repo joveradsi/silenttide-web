@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import ReelsGrid from '../components/ReelsGrid.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { services } from '../data/projects';
 ---
@@ -9,6 +10,15 @@ import { services } from '../data/projects';
       <p class="eyebrow">Profesional</p>
       <h1 id="t">Vision first. Then <em>production.</em></h1>
       <p class="lead">Lo que puedo hacer por tu marca o tu proyecto, de la idea a la entrega.</p>
+    </div>
+  </section>
+  <section class="reels" aria-labelledby="reels-t">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">En movimiento</p>
+        <h2 id="reels-t">Lo que hago, en video.</h2>
+      </header>
+      <ReelsGrid />
     </div>
   </section>
   <section class="services" aria-label="Servicios">
@@ -28,6 +38,7 @@ import { services } from '../data/projects';
 </Site>
 
 <style>
+  .reels { padding-bottom: var(--section); }
   .services { padding-bottom: var(--section); }
   .services__list { border-top: 1px solid var(--line); }
   .service { display: grid; gap: 0.35rem 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); grid-template-columns: auto 1fr; }
