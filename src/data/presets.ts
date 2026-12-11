@@ -28,7 +28,7 @@ export const presets: Preset[] = [
 ];
 
 // Foto de Joshua sin cámara para la cabecera de /color/. Ruta en /public, ej. '/media/me/color-portrait.webp'. Vacío = no se muestra.
-export const colorPortrait = { src: '', width: 1200, height: 1500, alt: 'Joshua Madriz' };
+export const colorPortrait = { src: '/media/me/me-circle.webp', width: 900, height: 900, alt: 'Joshua Madriz' };
 // Comparaciones en video para Tide: dos archivos del mismo plano (antes = log/cámara, después = con Tide).
 export interface VideoPair { before: string; after: string; poster: string; width: number; height: number; label: string }
 export const tideVideos: VideoPair[] = [];
