@@ -2,29 +2,62 @@
 import Site from '../layouts/Site.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import { colorPairs } from '../data/color';
-import { presets } from '../data/presets';
+import VideoCompare from '../components/VideoCompare.astro';
+import { presets, colorPortrait, tideVideos, urbanPairs } from '../data/presets';
+const urban = colorPairs.filter((c) => urbanPairs.includes(c.slug));
+const others = colorPairs.filter((c) => !urbanPairs.includes(c.slug));
 ---
-<Site title="Color — SILENTTIDE" description="Dos años dedicado al color: cómo cambia una imagen cuando el color se trabaja con intención. Antes y después de proyectos reales.">
-  <section class="page-hero" aria-labelledby="t">
-    <div class="wrap">
-      <p class="eyebrow">Color</p>
-      <h1 id="t">The same frame, <em>read again.</em></h1>
-      <p class="lead">Llevo dos años dedicado de lleno al color. Lo que más me gusta es ver cómo la misma toma cambia de sentido cuando el color se trabaja con intención.</p>
-    </div>
-  </section>
-  <section class="how" aria-label="Cómo trabajo el color">
-    <div class="wrap how__grid">
-      <p class="how__big reveal">El color no es un filtro al final: es parte de cómo cuento la historia.</p>
-      <div class="how__text reveal">
-        <p>Trabajo el color en DaVinci Resolve, en foto y en video, para que cada plano pertenezca al mismo mundo.</p>
-        <p>Abajo tienes comparaciones de proyectos reales. Desliza para pasar de la toma de cámara al resultado final.</p>
+<Site title="Presets de color — SILENTTIDE" description="Urban (LUT .cube) y Tide (PowerGrades para DaVinci Resolve): los looks con los que trabajo, con antes y después de proyectos reales.">
+  <section class="store" aria-labelledby="t">
+    <div class="wrap store__grid">
+      <div class="store__intro">
+        <p class="eyebrow">Presets</p>
+        <h1 id="t">The colors <em>I use.</em></h1>
+        <p class="lead">Llevo dos años dedicado de lleno al color. Aquí están los looks con los que trabajo, listos para usar en tus propios proyectos. Descarga digital, sin suscripción.</p>
       </div>
+      {colorPortrait.src && <img class="store__photo" src={colorPortrait.src} width={colorPortrait.width} height={colorPortrait.height} alt={colorPortrait.alt} />}
     </div>
   </section>
-  <section class="pairs" aria-label="Antes y después">
+
+  <section class="picker" id="presets" aria-label="Elige tu paquete" data-picker>
     <div class="wrap">
+      <div class="picker__tabs" role="tablist">
+        {presets.map((p, i) => <button type="button" role="tab" class="picker__tab" aria-selected={i === 0} data-i={i}>{p.name}</button>)}
+      </div>
+      <div class="picker__box">
+        <ul class="picker__track" data-track>
+          {presets.map((p) => (
+            <li class="product" id={p.slug}>
+              <div class="product__media"><BeforeAfter before={p.before} after={p.after} width={p.width} height={p.height} alt={p.alt} /></div>
+              <div class="product__body">
+                <p class="product__kind">{p.kind}</p>
+                <h2>{p.name}</h2>
+                <p>{p.blurb}</p>
+                <ul class="product__inc">{p.includes.map((i) => <li>{i}</li>)}</ul>
+                <p class="product__works"><strong>Funciona en:</strong> {p.works}</p>
+                <div class="product__buy">
+                  {p.price && <span class="product__price">{p.price}</span>}
+                  {p.buyUrl ? <a class="btn-link" href={p.buyUrl} rel="noopener">Comprar →</a> : <span class="product__soon">Próximamente</span>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="picker__nav">
+          <button type="button" class="picker__arrow" data-dir="-1" aria-label="Paquete anterior">←</button>
+          <button type="button" class="picker__arrow" data-dir="1" aria-label="Paquete siguiente">→</button>
+        </div>
+      </div>
+      <p class="shop__note">Más presets .cube se irán sumando. Pago seguro y descarga inmediata.</p>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="urban-t">
+    <div class="wrap">
+      <p class="eyebrow">Urban</p>
+      <h2 id="urban-t" class="demo__h">Urban, <em>antes y después.</em></h2>
       <ul class="pairs__list">
-        {colorPairs.map((c) => (
+        {urban.map((c) => (
           <li class="pair reveal">
             <BeforeAfter before={c.before} after={c.after} width={c.width} height={c.height} alt={c.alt} />
             <p class="pair__cap"><strong>{c.title}</strong><span>{c.project}</span></p>
@@ -33,32 +66,32 @@ import { presets } from '../data/presets';
       </ul>
     </div>
   </section>
-  <section class="shop" id="presets" aria-labelledby="shop-t">
+
+  {tideVideos.length > 0 && (
+    <section class="demo" aria-labelledby="tide-t">
+      <div class="wrap">
+        <p class="eyebrow">Tide</p>
+        <h2 id="tide-t" class="demo__h">Tide, <em>en movimiento.</em></h2>
+        <ul class="pairs__list">
+          {tideVideos.map((v) => <li class="pair reveal"><VideoCompare {...v} /><p class="pair__cap"><strong>{v.label}</strong></p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="demo" aria-labelledby="more-t">
     <div class="wrap">
-      <p class="eyebrow">Presets</p>
-      <h2 id="shop-t">The colors <em>I use.</em></h2>
-      <p class="lead">Los looks con los que trabajo, listos para usar en tus propios proyectos. Descarga digital, sin suscripción.</p>
-      <ul class="shop__list">
-        {presets.map((p) => (
-          <li class="product reveal">
-            <BeforeAfter before={p.before} after={p.after} width={p.width} height={p.height} alt={p.alt} />
-            <div class="product__body">
-              <p class="product__kind">{p.kind}</p>
-              <h3>{p.name}</h3>
-              <p>{p.blurb}</p>
-              <ul class="product__inc">{p.includes.map((i) => <li>{i}</li>)}</ul>
-              <p class="product__works"><strong>Funciona en:</strong> {p.works}</p>
-              <div class="product__buy">
-                {p.price && <span class="product__price">{p.price}</span>}
-                {p.buyUrl
-                  ? <a class="btn-link" href={p.buyUrl} rel="noopener">Comprar →</a>
-                  : <span class="product__soon">Próximamente</span>}
-              </div>
-            </div>
+      <p class="eyebrow">Color</p>
+      <h2 id="more-t" class="demo__h">The same frame, <em>read again.</em></h2>
+      <p class="lead">El color no es un filtro al final: es parte de cómo cuento la historia. Más comparaciones de proyectos reales, trabajadas en DaVinci Resolve.</p>
+      <ul class="pairs__list">
+        {others.map((c) => (
+          <li class="pair reveal">
+            <BeforeAfter before={c.before} after={c.after} width={c.width} height={c.height} alt={c.alt} />
+            <p class="pair__cap"><strong>{c.title}</strong><span>{c.project}</span></p>
           </li>
         ))}
       </ul>
-      <p class="shop__note">Más presets .cube se irán sumando. Pago seguro y descarga inmediata.</p>
     </div>
   </section>
   <section class="next"><div class="wrap">
@@ -68,16 +101,39 @@ import { presets } from '../data/presets';
 </Site>
 
 <style>
-  .lead { margin-top: 1.75rem; }
-  .how { padding-bottom: clamp(3rem, 8vw, 6rem); }
-  .how__grid { display: grid; gap: 2rem 5rem; align-items: start; }
-  .how__big { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.05; max-width: 20ch; }
-  .how__text { display: grid; gap: 1rem; color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; max-width: 34rem; }
-  @media (min-width: 60rem) { .how__grid { grid-template-columns: 1.1fr 1fr; } }
-  .pairs { padding-bottom: var(--section); }
-  .pairs__list { align-items: start; display: grid; gap: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem); grid-template-columns: 1fr; }
+  .store { padding-top: clamp(7rem, 14vw, 10rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .store__grid { display: grid; gap: 2.5rem; align-items: end; }
+  .store h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-5, var(--step-4, var(--step-3))); line-height: 0.95; }
+  .lead { margin-top: 1.5rem; max-width: 34rem; color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; }
+  .store__photo { width: 100%; max-width: 26rem; height: auto; object-fit: cover; justify-self: end; }
+  @media (min-width: 52rem) { .store__grid { grid-template-columns: 1.3fr 0.8fr; } }
+  .picker { padding-bottom: var(--section); }
+  .picker__tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .picker__tab { background: none; color: var(--text-muted); border: 1px solid var(--line, #ffffff33); padding: 0.6rem 1.4rem; font: inherit; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .picker__tab[aria-selected='true'] { color: var(--bg); background: var(--text); border-color: var(--text); }
+  .picker__box { border: 1px solid var(--line, #ffffff26); background: var(--surface); position: relative; }
+  .picker__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .picker__track::-webkit-scrollbar { display: none; }
+  .product { flex: 0 0 100%; scroll-snap-align: start; display: grid; gap: 1.5rem 3rem; align-items: center; padding: clamp(1.25rem, 4vw, 3rem); }
+  .product__media :global(.ba) { max-width: 26rem; margin-inline: auto; }
+  .product__body { display: grid; gap: 0.9rem; max-width: 34rem; color: var(--text-muted); }
+  .product__kind { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .product h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-4, var(--step-3)); line-height: 1; color: var(--text); }
+  .product__inc { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
+  .product__inc li::before { content: '— '; color: var(--accent); }
+  .product__works { font-size: var(--step--1); }
+  .product__buy { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+  .product__price { font-family: var(--font-display); font-size: var(--step-2); color: var(--text); }
+  .product__soon { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid currentColor; padding: 0.6rem 1rem; }
+  .picker__nav { display: flex; gap: 0.5rem; padding: 0 clamp(1.25rem, 4vw, 3rem) 1.25rem; }
+  .picker__arrow { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: none; color: var(--text); border: 1px solid var(--text); font-size: 1rem; cursor: pointer; }
+  .shop__note { margin-top: 1.25rem; font-size: var(--step--1); color: var(--text-muted); }
+  @media (min-width: 52rem) { .product { grid-template-columns: 1fr 1fr; } }
+  .demo { padding-bottom: var(--section); }
+  .demo__h { font-family: var(--font-display); font-weight: 400; font-size: var(--step-3); line-height: 1.05; margin-bottom: 0.5rem; }
+  .pairs__list { align-items: start; display: grid; gap: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem); grid-template-columns: 1fr; margin-top: clamp(1.5rem, 4vw, 2.5rem); }
   @media (min-width: 48rem) { .pairs__list { grid-template-columns: repeat(2, 1fr); } }
-  .pair :global(.ba) { max-width: none; }
+  .pair :global(.ba), .pair :global(.vc) { max-width: none; }
   .pair__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.75rem; }
   .pair__cap strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
   .pair__cap span { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
@@ -100,3 +156,14 @@ import { presets } from '../data/presets';
   .next { padding-bottom: var(--section); }
   .next .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
 </style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-picker]').forEach((root) => {
+    const track = root.querySelector('[data-track]') as HTMLElement;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.picker__tab')];
+    const go = (i: number) => track.scrollTo({ left: track.clientWidth * Math.max(0, Math.min(tabs.length - 1, i)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    root.querySelectorAll<HTMLButtonElement>('.picker__arrow').forEach((b) => b.addEventListener('click', () => go(cur() + Number(b.dataset.dir))));
+    track.addEventListener('scroll', () => { const c = cur(); tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === c))); }, { passive: true });
+  });
+</script>

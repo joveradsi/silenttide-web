@@ -17,7 +17,7 @@ export const presets: Preset[] = [
     alt: 'Barbero cortando el pelo, antes y después del color',
   },
   {
-    slug: 'marea', name: 'Marea', kind: 'PowerGrades · Bundle',
+    slug: 'tide', name: 'Tide', kind: 'PowerGrades · Bundle',
     blurb: 'Mis tres PowerGrades de DaVinci Resolve en un solo paquete: CineWarm, CineTone y Cine.',
     includes: ['PowerGrade CineWarm', 'PowerGrade CineTone', 'PowerGrade Cine', 'Instrucciones para importarlos'],
     works: 'DaVinci Resolve (versión gratuita y Studio).',
@@ -26,3 +26,11 @@ export const presets: Preset[] = [
     alt: 'Hombre sentado en unos escalones, antes y después del color',
   },
 ];
+
+// Foto de Joshua sin cámara para la cabecera de /color/. Ruta en /public, ej. '/media/me/color-portrait.webp'. Vacío = no se muestra.
+export const colorPortrait = { src: '', width: 1200, height: 1500, alt: 'Joshua Madriz' };
+// Comparaciones en video para Tide: dos archivos del mismo plano (antes = log/cámara, después = con Tide).
+export interface VideoPair { before: string; after: string; poster: string; width: number; height: number; label: string }
+export const tideVideos: VideoPair[] = [];
+// Urban: pares de fotos antes/después hechos con Urban.
+export const urbanPairs: string[] = ['barberia-interior', 'tatuador-escalones'];
