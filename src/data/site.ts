@@ -11,7 +11,7 @@ export const site = {
 
 export const nav = [
   { href: '/', label: 'Home' },
-  { href: '/about/', label: 'About' },
+  { href: '/about/', label: 'Sobre mí' },
   { href: '/profesional/', label: 'Profesional' },
   { href: '/portfolio/', label: 'Portfolio' },
   { href: '/color/', label: 'Color' },
