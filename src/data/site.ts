@@ -12,5 +12,6 @@ export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/profesional/', label: 'Profesional' },
   { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/color/', label: 'Color' },
   { href: '/profesional/#contacto', label: 'Contacto' },
 ];

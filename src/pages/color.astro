@@ -1,0 +1,57 @@
+---
+import Site from '../layouts/Site.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import { colorPairs } from '../data/color';
+---
+<Site title="Color — SILENTTIDE" description="Dos años dedicado al color: cómo cambia una imagen cuando el color se trabaja con intención. Antes y después de proyectos reales.">
+  <section class="page-hero" aria-labelledby="t">
+    <div class="wrap">
+      <p class="eyebrow">Color</p>
+      <h1 id="t">The same frame, <em>read again.</em></h1>
+      <p class="lead">Llevo dos años dedicado de lleno al color. Lo que más me gusta es ver cómo la misma toma cambia de sentido cuando el color se trabaja con intención.</p>
+    </div>
+  </section>
+  <section class="how" aria-label="Cómo trabajo el color">
+    <div class="wrap how__grid">
+      <p class="how__big reveal">El color no es un filtro al final: es parte de cómo cuento la historia.</p>
+      <div class="how__text reveal">
+        <p>Trabajo el color en DaVinci Resolve, en foto y en video, para que cada plano pertenezca al mismo mundo.</p>
+        <p>Abajo tienes comparaciones de proyectos reales. Desliza para pasar de la toma de cámara al resultado final.</p>
+      </div>
+    </div>
+  </section>
+  <section class="pairs" aria-label="Antes y después">
+    <div class="wrap">
+      <ul class="pairs__list">
+        {colorPairs.map((c) => (
+          <li class="pair reveal">
+            <BeforeAfter before={c.before} after={c.after} width={c.width} height={c.height} alt={c.alt} />
+            <p class="pair__cap"><strong>{c.title}</strong><span>{c.project}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="next"><div class="wrap">
+    <a class="btn-link" href="/portfolio/">Ver el portfolio →</a>
+    <a class="btn-link" href="/profesional/#contacto">Hablemos de tu proyecto →</a>
+  </div></section>
+</Site>
+
+<style>
+  .lead { margin-top: 1.75rem; }
+  .how { padding-bottom: clamp(3rem, 8vw, 6rem); }
+  .how__grid { display: grid; gap: 2rem 5rem; align-items: start; }
+  .how__big { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.05; max-width: 20ch; }
+  .how__text { display: grid; gap: 1rem; color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; max-width: 34rem; }
+  @media (min-width: 60rem) { .how__grid { grid-template-columns: 1.1fr 1fr; } }
+  .pairs { padding-bottom: var(--section); }
+  .pairs__list { align-items: start; display: grid; gap: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem); grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .pairs__list { grid-template-columns: repeat(2, 1fr); } }
+  .pair :global(.ba) { max-width: none; }
+  .pair__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.75rem; }
+  .pair__cap strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); }
+  .pair__cap span { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .next { padding-bottom: var(--section); }
+  .next .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; }
+</style>
