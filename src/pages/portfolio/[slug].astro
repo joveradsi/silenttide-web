@@ -21,10 +21,16 @@ const shots = gallery[p.slug] ?? [];
       <p class="lead">{p.description}</p>
     </div>
   </section>
-  {p.clip && (
-    <section class="clip" aria-label={`Video de ${p.title}`}>
+  {p.reels && p.reels.length > 0 && (
+    <section class="clip" aria-label={`Videos de ${p.title}`}>
       <div class="wrap">
-        <video id="proj-clip" muted loop playsinline preload="none" poster={`/media/reels/${p.clip}.webp`} data-src={`/media/reels/${p.clip}.mp4`}></video>
+        <ul class="clips">
+          {p.reels.map((r, i) => (
+            <li class="reel reveal">
+              <video muted loop playsinline preload="none" poster={`/media/reels/${r}.webp`} data-src={`/media/reels/${r}.mp4`} aria-label={`${p.title}, video ${i + 1}`}></video>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
@@ -52,7 +58,9 @@ const shots = gallery[p.slug] ?? [];
   .eyebrow a { color: inherit; border-bottom: 1px solid var(--line); }
   .cat { margin-bottom: 1rem; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .clip { padding-bottom: clamp(2rem, 5vw, 4rem); }
-  .clip video { display: block; width: min(100%, 24rem); aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); }
+  .clips { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); max-width: 54rem; }
+  @media (min-width: 48rem) { .clips { grid-template-columns: repeat(3, 1fr); } }
+  .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); }
   .project { padding-bottom: var(--section); }
   .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); }
   .shot { overflow: hidden; background: var(--surface); }
@@ -70,16 +78,20 @@ const shots = gallery[p.slug] ?? [];
 </style>
 
 <script>
-  const v = document.getElementById('proj-clip') as HTMLVideoElement | null;
+  const vids = document.querySelectorAll<HTMLVideoElement>('.reel video');
   const conn = (navigator as any).connection;
   const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
-  if (v && !saver && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    v.muted = true;
-    new IntersectionObserver((entries) => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (saver || reduce || !('IntersectionObserver' in window)) {
+    vids.forEach((v) => { v.controls = true; v.src = v.dataset.src as string; });
+  } else {
+    const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src as string; v.play().catch(() => {}); }
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src as string; v.muted = true; v.play().catch(() => {}); }
         else v.pause();
       });
-    }, { threshold: 0.4 }).observe(v);
-  } else if (v) { v.controls = true; v.src = v.dataset.src as string; }
+    }, { threshold: 0.5 });
+    vids.forEach((v) => io.observe(v));
+  }
 </script>

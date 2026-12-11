@@ -8,8 +8,8 @@ export interface Project {
   description: string;
   cover: { src: string; width: number; height: number; alt: string };
   thumb: { src: string; width: number; height: number };
-  /** Clip corto de /media/reels/<clip>.mp4 para mostrar al pasar el cursor (opcional). */
-  clip?: string;
+  /** Reels del proyecto: /media/reels/<nombre>.mp4 y .webp. El primero se usa también al pasar el cursor. */
+  reels?: string[];
 }
 
 const w = (f: string) => `/media/work/${f}.webp`;
@@ -17,7 +17,7 @@ const w = (f: string) => `/media/work/${f}.webp`;
 export const projects: Project[] = [
   {
     slug: 'tattoo',
-    clip: 'tattoo',
+    reels: ['tattoo', 'tattoo-2', 'tattoo-3'],
     index: '01',
     title: 'Tattoo',
     category: 'Fotografía · Video',
@@ -27,7 +27,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'real-estate',
-    clip: 'casas-modulares',
+    reels: ['casas-modulares', 'real-estate-2'],
     index: '02',
     title: 'Real Estate',
     category: 'Fotografía · Dron · Video',
@@ -46,7 +46,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'eventos',
-    clip: 'avalon',
+    reels: ['avalon', 'eventos-2', 'eventos-3'],
     index: '04',
     title: 'Eventos',
     category: 'Fotografía · Eventos',
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'rooster',
-    clip: 'rooster',
+    reels: ['rooster', 'rooster-2'],
     index: '05',
     title: 'Rooster',
     category: 'Producción · Campaña',
@@ -66,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sesiones-personales',
+    reels: ['skate', 'sesiones-1', 'sesiones-2'],
     index: '06',
     title: 'Sesiones personales',
     category: 'Retrato · Sesiones',

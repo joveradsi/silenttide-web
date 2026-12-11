@@ -11,7 +11,7 @@ import { projects } from '../data/projects';
       <li class="tile reveal">
         <a href={`/portfolio/#${p.slug}`} aria-label={`${p.title}, ver fotografías`}>
           <img src={p.thumb.src} width={p.thumb.width} height={p.thumb.height} alt={p.cover.alt} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-          {p.clip && <video class="tile__clip" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={`/media/reels/${p.clip}.mp4`}></video>}
+          {p.reels?.[0] && <video class="tile__clip" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={`/media/reels/${p.reels[0]}.mp4`}></video>}
           <span class="tile__cap"><span class="tile__n">{p.index}</span><span class="tile__t">{p.title}</span><span class="tile__c">{p.category}</span></span>
         </a>
       </li>
