@@ -6,7 +6,7 @@ export const site = {
   // Mientras esté vacía, el pie muestra solo el enlace a Instagram.
   instagramFeedUrl: '',
   // Clave pública de Web3Forms (web3forms.com). Mientras esté vacía, el formulario abre el correo (mailto).
-  formAccessKey: '',
+  formAccessKey: 'ea659685-f4ea-4eb9-8924-662bbb3bd63e',
 };
 
 export const nav = [
