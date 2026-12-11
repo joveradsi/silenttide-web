@@ -4,13 +4,13 @@ import Site from '../layouts/Site.astro';
 <Site title="Sobre mí — SILENTTIDE" description="SILENTTIDE es mi marca personal: fotógrafo, cinematógrafo y director creativo en Costa Rica, con cinco años de oficio.">
   <section class="page-hero" aria-labelledby="t">
     <div class="wrap hero2">
+      <figure class="portrait">
+        <img src="/media/me/me-circle.webp" width="900" height="900" alt="Retrato de Joshua Madriz" fetchpriority="high" />
+      </figure>
       <div>
         <p class="eyebrow">Sobre mí</p>
         <h1 id="t">La dirección va antes de la <em>cámara.</em></h1>
       </div>
-      <figure class="portrait">
-        <img src="/media/me/me-circle.webp" width="900" height="900" alt="Retrato de Joshua Madriz" fetchpriority="high" />
-      </figure>
     </div>
   </section>
   <section class="body" aria-label="Sobre mí">
@@ -29,7 +29,6 @@ import Site from '../layouts/Site.astro';
   </section>
   <section class="behind" aria-labelledby="bh">
     <div class="wrap">
-      <p class="eyebrow reveal">Detrás de la cámara</p>
       <h2 id="bh" class="behind__title reveal">Detrás de cámaras.</h2>
       <div class="behind__grid">
         <figure class="reveal zoom b-tall"><img src="/media/me/bts-c.webp" width="1200" height="1600" alt="Montando una cámara sobre trípode durante una sesión en un local" loading="lazy" decoding="async" /></figure>
@@ -50,18 +49,17 @@ import Site from '../layouts/Site.astro';
   .body { padding-block: 1rem var(--section); }
   .body__grid { display: grid; gap: 3rem 5rem; }
   .body__text { display: grid; gap: 1.5rem; max-width: 38rem; font-size: var(--step-1); line-height: 1.45; color: var(--text-muted); }
-  .body__text .big { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.08; color: var(--text); }
+  .body__text .big { font-family: var(--font-ui); font-size: var(--step-lead); line-height: 1.5; color: var(--text); }
   .pillars { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); }
   .pillars li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
   .pillars h2 { font-size: var(--step-2); margin-bottom: 0.4rem; }
   .pillars p { color: var(--text-muted); max-width: 28rem; }
   @media (min-width: 60rem) { .body__grid { grid-template-columns: 1.2fr 1fr; } }
-  .hero2 { display: grid; gap: 2.5rem 4rem; align-items: end; }
-  .portrait { width: min(100%, 10rem); margin-inline: auto; border: 3px solid #f2ede4; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--surface); aspect-ratio: 1; }
+  .hero2 { display: grid; gap: 1.75rem; justify-items: start; }
+  .portrait { width: 8rem; margin: 0; border: 3px solid #f2ede4; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--surface); aspect-ratio: 1; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  @media (min-width: 60rem) { .hero2 { grid-template-columns: 1.3fr 1fr; } .portrait { justify-self: center; } }
   .behind { padding-bottom: var(--section); }
-  .behind__title { font-size: var(--step-3); margin-bottom: 2rem; }
+  .behind__title { font-size: var(--step-title); letter-spacing: 0.005em; margin-bottom: 2rem; }
   .behind__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.5rem, 1.5vw, 1rem); }
   .behind__grid figure { overflow: hidden; background: var(--surface); }
   .behind__grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
