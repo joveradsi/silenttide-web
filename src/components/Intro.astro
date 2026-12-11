@@ -16,6 +16,7 @@
     data-src-sm="/media/hero/hero-720.mp4"
   ></video>
   <div class="intro__shade"></div>
+  <p class="intro__word" aria-hidden="true">SILENTTIDE</p>
   <div class="intro__center">
     <img class="intro__logo" src="/brand/logo-white.png" width="350" height="250" alt="SILENTTIDE" />
   </div>
@@ -29,6 +30,7 @@
   .intro__video.is-ready { opacity: 1; }
   .intro__shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(10 10 10 / 0.25), rgb(10 10 10 / 0.7)); }
   .intro__center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem; text-align: center; }
+  .intro__word { position: absolute; left: 0; right: 0; bottom: max(2.2rem, env(safe-area-inset-bottom)); margin: 0; text-align: center; z-index: 1; font-family: var(--font-sans, Inter, sans-serif); font-size: 0.72rem; letter-spacing: 0.42em; padding-left: 0.42em; color: #f2ede4; opacity: 0; animation: logo-in 1000ms var(--ease-out) 600ms forwards; }
   .intro__logo { width: clamp(6.5rem, 18vw, 11rem); height: auto; opacity: 0; transform: scale(0.96); animation: logo-in 1000ms var(--ease-out) 200ms forwards; }
   @keyframes logo-in { to { opacity: 1; transform: none; } }
   @keyframes fade-in { to { opacity: 1; } }
