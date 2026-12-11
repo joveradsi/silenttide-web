@@ -39,6 +39,8 @@ import { site } from '../data/site';
         for (const p of posts) {
           const src = p.thumbnailUrl || p.sizes?.medium?.mediaUrl || p.mediaUrl;
           if (!src || !p.permalink) continue;
+          // Solo enlaces a Instagram e imágenes https; descarta cualquier otra cosa del feed.
+          if (!/^https:\/\/(www\.)?instagram\.com\//.test(p.permalink) || !/^https:\/\//.test(src)) continue;
           const li = document.createElement('li');
           const a = document.createElement('a');
           a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
