@@ -1,0 +1,28 @@
+---
+import ContactForm from './ContactForm.astro';
+import { site } from '../data/site';
+---
+<section class="contact" id="contacto" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <header class="section-head">
+      <p class="eyebrow">Contacto</p>
+      <h2 id="contact-title">Tell me what needs to be told.</h2>
+      <p class="contact__lead">Si tienes una idea, una marca o un proyecto que merece buena imagen, escríbeme. Respondo personalmente.</p>
+      <p class="contact__links">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
+      </p>
+    </header>
+    <ContactForm />
+  </div>
+</section>
+
+<style>
+  .contact { padding-block: var(--section); }
+  .contact__grid { display: grid; gap: 3rem 5rem; }
+  .contact__lead { color: var(--text-muted); font-size: var(--step-1); line-height: 1.4; max-width: 30rem; }
+  .contact__links { display: grid; gap: 0.25rem; margin-top: 0.5rem; }
+  .contact__links a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-size: var(--step-1); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.3em; transition: text-decoration-color var(--t-fast) var(--ease-out); }
+  .contact__links a:hover { text-decoration-color: var(--accent); }
+  @media (min-width: 60rem) { .contact__grid { grid-template-columns: 1fr 1fr; } .contact .section-head { margin-bottom: 0; } }
+</style>

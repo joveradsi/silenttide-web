@@ -1,41 +1,75 @@
 ---
-const links = [
-  { href: '#trabajo', label: 'Trabajo' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#contacto', label: 'Contacto' },
-];
+import { nav } from '../data/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => !href.includes('#') && (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="site-header">
   <div class="wrap site-header__bar">
-    <a class="brand" href="#top" aria-label="SILENTTIDE, inicio">
+    <a class="brand" href="/" aria-label="SILENTTIDE, inicio">
       <img src="/brand/logo-white.png" width="350" height="250" alt="" class="brand__mark" />
       <span class="brand__word">SILENTTIDE</span>
     </a>
-    <nav aria-label="Principal">
-      <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      </ul>
-    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menu-btn">
+      <span class="menu-btn__label">Menú</span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <div class="wrap">
+      <ul>
+        {nav.map((l, i) => (
+          <li style={`--i:${i}`}><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}><span class="n">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
 </header>
 
 <style>
-  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: linear-gradient(to bottom, rgb(10 10 10 / 0.88), rgb(10 10 10 / 0.55) 60%, transparent); }
-  .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
-  .brand { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; }
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: linear-gradient(to bottom, rgb(10 10 10 / 0.88), rgb(10 10 10 / 0.5) 70%, transparent); }
+  .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; position: relative; z-index: 2; }
+  .brand { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; }
   .brand__mark { height: 1.5rem; width: auto; }
   .brand__word { font-size: var(--step--1); letter-spacing: 0.32em; }
-  ul { display: flex; gap: clamp(0.9rem, 3vw, 2.25rem); }
-  nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; position: relative; }
-  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.65rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out); }
-  @media (hover: hover) { nav a:hover::after { transform: scaleX(1); } }
-  @media (max-width: 40rem) {
-    .site-header { background: rgb(10 10 10 / 0.94); }
-    .site-header__bar { flex-wrap: wrap; gap: 0; padding-block: 0.4rem 0.9rem; }
-    nav { width: 100%; }
-    ul { justify-content: space-between; gap: 0.5rem; }
-    nav a { letter-spacing: 0.06em; min-height: 40px; }
-    nav a::after { bottom: 0.5rem; }
-  }
+
+  .menu-btn { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 44px; padding: 0 0.25rem; background: none; border: 0; color: inherit; font: inherit; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .menu-btn__icon { position: relative; width: 1.5rem; height: 0.7rem; }
+  .menu-btn__icon i { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform 260ms var(--ease-out); }
+  .menu-btn__icon i:first-child { top: 0; }
+  .menu-btn__icon i:last-child { bottom: 0; }
+  .menu-btn[aria-expanded='true'] .menu-btn__icon i:first-child { transform: translateY(0.35rem) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .menu-btn__icon i:last-child { transform: translateY(-0.35rem) rotate(-45deg); }
+
+  .menu { background: var(--bg); border-bottom: 1px solid var(--line); }
+  ul { display: grid; padding-block: 0.5rem 1.5rem; }
+  li { border-top: 1px solid var(--line); }
+  li a { display: flex; align-items: baseline; gap: 1.25rem; min-height: 56px; padding-block: 0.6rem; font-family: var(--font-display); font-size: var(--step-3); line-height: 1; letter-spacing: -0.01em; transition: color var(--t-fast) var(--ease-out), transform 240ms var(--ease-out); }
+  li a .n { font-family: var(--font-ui); font-size: var(--step--1); letter-spacing: 0.16em; color: var(--text-muted); }
+  li a[aria-current='page'] { color: var(--accent); }
+  @media (hover: hover) { li a:hover { color: var(--accent); transform: translateX(0.4rem); } }
+
+  /* With JS the menu is a dropdown panel; without JS it simply stays open below the bar. */
+  :global(.js) .menu { position: absolute; inset: 100% 0 auto 0; visibility: hidden; opacity: 0; transform: translateY(-0.5rem); transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 260ms; }
+  :global(.js) .menu[data-open='true'] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  :global(.js) .menu[data-open='true'] li { animation: item-in 380ms var(--ease-out) both; animation-delay: calc(var(--i) * 40ms); }
+  @keyframes item-in { from { opacity: 0; transform: translateY(0.6rem); } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .menu, :global(.js) .menu[data-open='true'] li { transition: none; animation: none; } }
+  @media (max-width: 40rem) { .site-header { background: rgb(10 10 10 / 0.94); } .brand__word { letter-spacing: 0.24em; } }
 </style>
+
+<script>
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement | null;
+  const menu = document.getElementById('menu') as HTMLElement | null;
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.dataset.open = String(open);
+      btn.querySelector('.menu-btn__label')!.textContent = open ? 'Cerrar' : 'Menú';
+    };
+    set(false);
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.site-header')) set(false); });
+  }
+</script>

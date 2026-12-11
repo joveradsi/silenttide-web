@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+import Intro from '../components/Intro.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string; intro?: boolean }
+const { title, description, intro = false } = Astro.props;
+---
+<Base title={title} description={description} intro={intro}>
+  {intro && <Intro />}
+  <div id="site">
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+  </div>
+</Base>
+
+<style is:global>
+  main:focus { outline: none; }
+  section[id] { scroll-margin-top: 5rem; }
+  .section-head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .section-head h2 { font-size: var(--step-3); max-width: 14ch; }
+  .page-hero { padding-block: clamp(8rem, 18vw, 12rem) clamp(2.5rem, 6vw, 4rem); }
+  .page-hero h1 { font-size: var(--step-hero); line-height: 0.92; letter-spacing: -0.03em; max-width: 12ch; }
+  .page-hero h1 em { font-style: italic; color: var(--accent); }
+  .page-hero .eyebrow { margin-bottom: 1.5rem; }
+  .lead { color: var(--text-muted); font-size: var(--step-1); line-height: 1.4; max-width: 36rem; }
+  .btn-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--line); transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+  .btn-link:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+</script>

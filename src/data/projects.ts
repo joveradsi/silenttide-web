@@ -66,7 +66,7 @@ export const services = [
   { name: 'Fotografía', text: 'Retrato, comercial y cobertura, pensados desde la luz y el encuadre.' },
   { name: 'Cinematografía', text: 'Imagen en movimiento con intención: lente, cámara y ritmo.' },
   { name: 'Producción audiovisual', text: 'De la idea al rodaje y a la entrega, en un solo hilo.' },
-  { name: 'Contenido comercial', text: 'Piezas para marcas y negocios que se ven como parte de una misma historia.' },
+  { name: 'Contenido comercial', text: 'Piezas para marcas y negocios que se leen como una misma historia.' },
   { name: 'Narrativa de marca', text: 'Lo que una marca quiere decir, traducido a imagen.' },
   { name: 'Color', text: 'Corrección y estilo de color para que cada plano pertenezca al mismo mundo.' },
   { name: 'Dirección creativa', text: 'Concepto, referencias y criterio visual de principio a fin.' },

@@ -1,0 +1,42 @@
+---
+import Site from '../layouts/Site.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { services } from '../data/projects';
+---
+<Site title="Profesional — SILENTTIDE" description="Fotografía, cinematografía, producción audiovisual, color y dirección creativa. Trabajemos juntos.">
+  <section class="page-hero" aria-labelledby="t">
+    <div class="wrap">
+      <p class="eyebrow">Profesional</p>
+      <h1 id="t">Vision first. Then <em>production.</em></h1>
+      <p class="lead">Lo que puedo hacer por tu marca o tu proyecto, de la idea a la entrega.</p>
+    </div>
+  </section>
+  <section class="services" aria-label="Servicios">
+    <div class="wrap">
+      <ul class="services__list">
+        {services.map((s, i) => (
+          <li class="service reveal">
+            <span class="service__n">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{s.name}</h2>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <ContactSection />
+</Site>
+
+<style>
+  .services { padding-bottom: var(--section); }
+  .services__list { border-top: 1px solid var(--line); }
+  .service { display: grid; gap: 0.35rem 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); grid-template-columns: auto 1fr; }
+  .service__n { font-size: var(--step--1); letter-spacing: 0.16em; color: var(--text-muted); grid-row: span 2; padding-top: 0.5rem; }
+  .service h2 { font-size: var(--step-2); }
+  .service p { color: var(--text-muted); max-width: 36rem; }
+  @media (min-width: 60rem) {
+    .service { grid-template-columns: 4rem 1fr 1fr; align-items: baseline; }
+    .service__n { grid-row: auto; }
+    .service p { justify-self: end; }
+  }
+</style>

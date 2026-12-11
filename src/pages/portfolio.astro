@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { projects } from '../data/projects';
+---
+<Site title="Portfolio — SILENTTIDE" description="Trabajo seleccionado de SILENTTIDE: fotografía, video, eventos y producción desde Costa Rica.">
+  <section class="page-hero" aria-labelledby="t">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="t">Seen, not <em>explained.</em></h1>
+      <p class="lead">Una selección de proyectos recientes. Cada uno merece su propia historia; las iré contando aquí, de a uno.</p>
+    </div>
+  </section>
+  <section class="list" aria-label="Proyectos">
+    <div class="wrap"><WorkGrid items={projects} /></div>
+  </section>
+</Site>
+
+<style>
+  .list { padding-bottom: var(--section); }
+</style>
