@@ -11,6 +11,7 @@ import { projects } from '../data/projects';
       <li class="tile reveal">
         <a href={`/portfolio/#${p.slug}`} aria-label={`${p.title}, ver fotografías`}>
           <img src={p.thumb.src} width={p.thumb.width} height={p.thumb.height} alt={p.cover.alt} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+          {p.clip && <video class="tile__clip" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={`/media/reels/${p.clip}.mp4`}></video>}
           <span class="tile__cap"><span class="tile__n">{p.index}</span><span class="tile__t">{p.title}</span><span class="tile__c">{p.category}</span></span>
         </a>
       </li>
@@ -28,6 +29,8 @@ import { projects } from '../data/projects';
   @media (min-width: 56rem) { .box__grid { grid-template-columns: repeat(3, 1fr); } }
   .tile a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); }
   .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+  .tile__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease-out); pointer-events: none; }
+  .tile__clip.is-on { opacity: 1; }
   .tile a::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(10 10 10 / 0.8), transparent); pointer-events: none; }
   .tile__cap { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.8rem; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; align-items: baseline; }
   .tile__n { font-size: var(--step--1); letter-spacing: 0.16em; color: var(--text-muted); grid-row: span 2; }
@@ -41,3 +44,33 @@ import { projects } from '../data/projects';
   .btn--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .box__foot { display: flex; justify-content: center; }
 </style>
+
+<script>
+  // Clip corto por proyecto: al pasar el cursor (escritorio) o cuando el tile está a la vista (táctil).
+  // Respeta reduced-motion y ahorro de datos.
+  const conn = (navigator as any).connection;
+  const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!saver && !reduce) {
+    const clips = document.querySelectorAll<HTMLVideoElement>('.tile__clip');
+    const start = (v: HTMLVideoElement) => {
+      if (!v.src) { v.src = v.dataset.src as string; }
+      v.play().then(() => v.classList.add('is-on'), () => {});
+    };
+    const stop = (v: HTMLVideoElement) => { v.classList.remove('is-on'); v.pause(); };
+    if (matchMedia('(hover: hover)').matches) {
+      clips.forEach((v) => {
+        const a = v.closest('a') as HTMLElement;
+        a.addEventListener('mouseenter', () => start(v));
+        a.addEventListener('mouseleave', () => stop(v));
+        a.addEventListener('focus', () => start(v));
+        a.addEventListener('blur', () => stop(v));
+      });
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? start(e.target as HTMLVideoElement) : stop(e.target as HTMLVideoElement)));
+      }, { threshold: 0.7 });
+      clips.forEach((v) => io.observe(v));
+    }
+  }
+</script>

@@ -8,6 +8,8 @@ export interface Project {
   description: string;
   cover: { src: string; width: number; height: number; alt: string };
   thumb: { src: string; width: number; height: number };
+  /** Clip corto de /media/reels/<clip>.mp4 para mostrar al pasar el cursor (opcional). */
+  clip?: string;
 }
 
 const w = (f: string) => `/media/work/${f}.webp`;
@@ -15,6 +17,7 @@ const w = (f: string) => `/media/work/${f}.webp`;
 export const projects: Project[] = [
   {
     slug: 'tattoo',
+    clip: 'tattoo',
     index: '01',
     title: 'Tattoo',
     category: 'Fotografía · Video',
@@ -24,6 +27,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'real-estate',
+    clip: 'casas-modulares',
     index: '02',
     title: 'Real Estate',
     category: 'Fotografía · Dron · Video',
@@ -42,6 +46,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'eventos',
+    clip: 'avalon',
     index: '04',
     title: 'Eventos',
     category: 'Fotografía · Eventos',
@@ -51,6 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'rooster',
+    clip: 'rooster',
     index: '05',
     title: 'Rooster',
     category: 'Producción · Campaña',

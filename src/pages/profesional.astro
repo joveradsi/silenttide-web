@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import ReelsGrid from '../components/ReelsGrid.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { services } from '../data/projects';
 ---
@@ -19,6 +20,16 @@ import { services } from '../data/projects';
         <h2 id="reels-t">Lo que hago, en video.</h2>
       </header>
       <ReelsGrid />
+    </div>
+  </section>
+  <section class="color" aria-labelledby="color-t">
+    <div class="wrap color__grid">
+      <header class="section-head">
+        <p class="eyebrow">Color</p>
+        <h2 id="color-t">El color también cuenta.</h2>
+        <p class="lead">Desliza para ver la toma de cámara y el resultado final, con el color y la luz ya trabajados.</p>
+      </header>
+      <BeforeAfter before="/media/color/living-before.webp" after="/media/color/living-after.webp" width={667} height={1000} alt="Sala de una casa: comparación entre la toma de cámara y el resultado con color trabajado" />
     </div>
   </section>
   <section class="services" aria-label="Servicios">
@@ -50,4 +61,7 @@ import { services } from '../data/projects';
     .service__n { grid-row: auto; }
     .service p { justify-self: end; }
   }
+.color { padding-block: 0 var(--section); }
+  .color__grid { display: grid; gap: 2rem 5rem; align-items: center; }
+  @media (min-width: 56rem) { .color__grid { grid-template-columns: 1fr 1fr; } .color__grid .section-head { margin-bottom: 0; } }
 </style>

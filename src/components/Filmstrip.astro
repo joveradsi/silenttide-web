@@ -1,0 +1,28 @@
+---
+// Franja de fotogramas de los proyectos: se desplaza sola y se detiene al pasar el cursor.
+const frames = [
+  { src: 'tatto-1', w: 336 }, { src: 'RealEstate-1', w: 821 }, { src: 'sesiones-1', w: 280 }, { src: 'eventos-1', w: 630 },
+  { src: 'Rooster-2', w: 336 }, { src: 'skate-1', w: 746 }, { src: 'transitarte2026-3', w: 336 }, { src: 'sesiones-3', w: 630 },
+  { src: 'RealEstate-3', w: 280 }, { src: 'Rooster-1', w: 630 },
+];
+---
+<div class="strip" role="presentation">
+  <ul class="strip__track" aria-hidden="true">
+    {[0, 1].map(() => frames.map((f) => (
+      <li class="strip__frame"><img src={`/media/strip/${f.src}.webp`} width={f.w} height="420" alt="" loading="lazy" decoding="async" /></li>
+    )))}
+  </ul>
+</div>
+
+<style>
+  .strip { overflow: hidden; padding-block: clamp(1.5rem, 4vw, 3rem); border-block: 1px solid var(--line); background: var(--bg); }
+  .strip__track { display: flex; gap: clamp(0.5rem, 1.2vw, 1rem); width: max-content; animation: strip 90s linear infinite; will-change: transform; }
+  .strip:hover .strip__track { animation-play-state: paused; }
+  .strip__frame { flex: none; height: clamp(9rem, 22vw, 14rem); }
+  .strip__frame img { height: 100%; width: auto; display: block; }
+  @keyframes strip { to { transform: translateX(calc(-50% - clamp(0.25rem, 0.6vw, 0.5rem))); } }
+  @media (prefers-reduced-motion: reduce) {
+    .strip { overflow-x: auto; }
+    .strip__track { animation: none; }
+  }
+</style>

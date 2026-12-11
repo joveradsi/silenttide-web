@@ -1,0 +1,85 @@
+---
+import Site from '../../layouts/Site.astro';
+import { projects } from '../../data/projects';
+import { gallery } from '../../data/gallery';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, prev: projects[(i + projects.length - 1) % projects.length], next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { p, prev, next } = Astro.props;
+const shots = gallery[p.slug] ?? [];
+---
+<Site title={`${p.title} — SILENTTIDE`} description={`${p.title}: ${p.description}`}>
+  <section class="page-hero" aria-labelledby="t">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/portfolio/">Portfolio</a> · {p.index}</p>
+      <h1 id="t">{p.title}</h1>
+      <p class="cat">{p.category}</p>
+      <p class="lead">{p.description}</p>
+    </div>
+  </section>
+  {p.clip && (
+    <section class="clip" aria-label={`Video de ${p.title}`}>
+      <div class="wrap">
+        <video id="proj-clip" muted loop playsinline preload="none" poster={`/media/reels/${p.clip}.webp`} data-src={`/media/reels/${p.clip}.mp4`}></video>
+      </div>
+    </section>
+  )}
+  <section class="project" aria-label={`Fotografías de ${p.title}`}>
+    <div class="wrap">
+      <ul class="shots">
+        {shots.map((g, i) => (
+          <li class={`shot reveal zoom ${g.width >= g.height ? 'shot--land' : 'shot--port'}`}>
+            <img src={g.src} width={g.width} height={g.height} alt={`${p.title}, fotografía ${i + 1}`} loading="lazy" decoding="async" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <nav class="pn" aria-label="Más proyectos">
+    <div class="wrap pn__row">
+      <a href={`/portfolio/${prev.slug}/`} rel="prev"><span>← Anterior</span><strong>{prev.title}</strong></a>
+      <a href={`/portfolio/${next.slug}/`} rel="next"><span>Siguiente →</span><strong>{next.title}</strong></a>
+    </div>
+  </nav>
+</Site>
+
+<style>
+  .page-hero h1 { max-width: 16ch; }
+  .eyebrow a { color: inherit; border-bottom: 1px solid var(--line); }
+  .cat { margin-bottom: 1rem; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .clip { padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .clip video { display: block; width: min(100%, 24rem); aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); }
+  .project { padding-bottom: var(--section); }
+  .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); }
+  .shot { overflow: hidden; background: var(--surface); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot--land { grid-column: span 6; aspect-ratio: 3 / 2; }
+  .shot--port { grid-column: span 3; aspect-ratio: 4 / 5; }
+  @media (min-width: 56rem) { .shot--land { grid-column: span 4; } .shot--port { grid-column: span 2; } }
+  .pn { border-top: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 3.5rem) var(--section); }
+  .pn__row { display: flex; justify-content: space-between; gap: 1.5rem; }
+  .pn a { display: grid; gap: 0.25rem; min-height: 44px; }
+  .pn a:last-child { text-align: right; }
+  .pn span { font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .pn strong { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); transition: color var(--t-fast) var(--ease-out); }
+  .pn a:hover strong { color: var(--accent); }
+</style>
+
+<script>
+  const v = document.getElementById('proj-clip') as HTMLVideoElement | null;
+  const conn = (navigator as any).connection;
+  const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+  if (v && !saver && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    v.muted = true;
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src as string; v.play().catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.4 }).observe(v);
+  } else if (v) { v.controls = true; v.src = v.dataset.src as string; }
+</script>

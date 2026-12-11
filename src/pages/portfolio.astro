@@ -22,10 +22,11 @@ import { gallery } from '../data/gallery';
           <h2 id={`h-${p.slug}`}>{p.title}</h2>
           <p class="project__c">{p.category}</p>
           <p class="project__d">{p.description}</p>
+          <a class="project__more" href={`/portfolio/${p.slug}/`}>Ver proyecto <span aria-hidden="true">→</span></a>
         </header>
         <ul class="shots">
           {gallery[p.slug].map((g, i) => (
-            <li class={`shot reveal ${g.width >= g.height ? 'shot--land' : 'shot--port'}`}>
+            <li class={`shot reveal zoom ${g.width >= g.height ? 'shot--land' : 'shot--port'}`}>
               <img src={g.src} width={g.width} height={g.height} alt={`${p.title}, fotografía ${i + 1}`} loading="lazy" decoding="async" />
             </li>
           ))}
@@ -46,6 +47,7 @@ import { gallery } from '../data/gallery';
   .project h2 { font-size: var(--step-3); }
   .project__c { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .project__d { color: var(--text-muted); max-width: 32rem; }
+  .project__more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
   .shots { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.2vw, 1rem); }
   .shot { overflow: hidden; background: var(--surface); }
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
