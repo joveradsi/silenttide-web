@@ -1,0 +1,61 @@
+---
+// Prototype: builds an email to contact@silenttide.net in the visitor's mail app.
+// A server-side form (Cloudflare Pages Function) replaces this once email sending is set up.
+---
+<form class="form" id="contact-form" novalidate>
+  <div class="field">
+    <label for="cf-name">Nombre</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required />
+    <p class="error" id="cf-name-err" hidden>Escribe tu nombre.</p>
+  </div>
+  <div class="field">
+    <label for="cf-email">Correo</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required />
+    <p class="error" id="cf-email-err" hidden>Escribe un correo válido.</p>
+  </div>
+  <div class="field">
+    <label for="cf-msg">Cuéntanos del proyecto</label>
+    <textarea id="cf-msg" name="message" rows="5" required></textarea>
+    <p class="error" id="cf-msg-err" hidden>Cuéntanos al menos una línea.</p>
+  </div>
+  <button class="send" type="submit">Preparar mensaje</button>
+  <p class="note">Se abrirá tu app de correo con el mensaje listo para enviar a contact@silenttide.net.</p>
+</form>
+
+<style>
+  .form { display: grid; gap: 1.5rem; }
+  .field { display: grid; gap: 0.5rem; }
+  label { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  input, textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 0.75rem 0; font-size: var(--step-1); font-family: var(--font-display); border-radius: 0; transition: border-color var(--t-fast) var(--ease-out); }
+  textarea { resize: vertical; min-height: 7rem; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .error { color: #e49b8f; font-size: var(--step--1); }
+  .send { justify-self: start; min-height: 48px; padding: 0.9rem 1.8rem; background: var(--paper); color: var(--ink); border: 0; border-radius: 999px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: transform var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
+  .send:hover { background: #fff; }
+  .send:active { transform: scale(0.97); }
+  .note { color: var(--text-muted); font-size: var(--step--1); }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const name = get('name'), email = get('email'), message = get('message');
+    const checks: [string, string, boolean][] = [
+      ['name', 'cf-name-err', !name],
+      ['email', 'cf-email-err', !/^\S+@\S+\.\S+$/.test(email)],
+      ['message', 'cf-msg-err', !message],
+    ];
+    let bad = false;
+    for (const [field, errId, fail] of checks) {
+      (document.getElementById(errId) as HTMLElement).hidden = !fail;
+      if (fail && !bad) { (form.elements.namedItem(field) as HTMLElement).focus(); bad = true; }
+    }
+    if (bad) return;
+    const subject = encodeURIComponent(`Proyecto — ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:contact@silenttide.net?subject=${subject}&body=${body}`;
+  });
+</script>

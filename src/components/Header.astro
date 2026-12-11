@@ -1,0 +1,41 @@
+---
+const links = [
+  { href: '#trabajo', label: 'Trabajo' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="#top" aria-label="SILENTTIDE, inicio">
+      <img src="/brand/logo-white.png" width="350" height="250" alt="" class="brand__mark" />
+      <span class="brand__word">SILENTTIDE</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; background: linear-gradient(to bottom, rgb(10 10 10 / 0.88), rgb(10 10 10 / 0.55) 60%, transparent); }
+  .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+  .brand { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; }
+  .brand__mark { height: 1.5rem; width: auto; }
+  .brand__word { font-size: var(--step--1); letter-spacing: 0.32em; }
+  ul { display: flex; gap: clamp(0.9rem, 3vw, 2.25rem); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; position: relative; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.65rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out); }
+  @media (hover: hover) { nav a:hover::after { transform: scaleX(1); } }
+  @media (max-width: 40rem) {
+    .site-header { background: rgb(10 10 10 / 0.94); }
+    .site-header__bar { flex-wrap: wrap; gap: 0; padding-block: 0.4rem 0.9rem; }
+    nav { width: 100%; }
+    ul { justify-content: space-between; gap: 0.5rem; }
+    nav a { letter-spacing: 0.06em; min-height: 40px; }
+    nav a::after { bottom: 0.5rem; }
+  }
+</style>

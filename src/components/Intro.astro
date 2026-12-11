@@ -1,0 +1,108 @@
+---
+// Full-screen intro: logo over the sea footage, then slides up after ~5s.
+// Skippable (button, wheel, swipe, keys). Plays once per session. Respects reduced motion and data saver.
+---
+<div class="intro" id="intro" role="region" aria-label="Introducción">
+  <video
+    class="intro__video"
+    muted
+    playsinline
+    loop
+    preload="none"
+    poster="/media/hero/hero-poster.webp"
+    aria-hidden="true"
+    tabindex="-1"
+    data-src-lg="/media/hero/hero-1080.mp4"
+    data-src-sm="/media/hero/hero-720.mp4"
+  ></video>
+  <div class="intro__shade"></div>
+  <div class="intro__center">
+    <img class="intro__logo" src="/brand/logo-white.png" width="350" height="250" alt="SILENTTIDE" />
+    <p class="intro__word">SILENTTIDE</p>
+  </div>
+  <button class="intro__enter" type="button" id="intro-enter">Entrar · Enter</button>
+</div>
+
+<style>
+  .intro { display: none; position: fixed; inset: 0; z-index: 90; background: var(--ink); overflow: hidden; transition: transform var(--t-intro) var(--ease-in-out); will-change: transform; }
+  :global([data-intro]) .intro { display: block; }
+  .intro.is-leaving { transform: translateY(-100%); }
+  .intro__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1200ms var(--ease-out); }
+  .intro__video.is-ready { opacity: 1; }
+  .intro__shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(10 10 10 / 0.25), rgb(10 10 10 / 0.7)); }
+  .intro__center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.25rem; text-align: center; }
+  .intro__logo { width: clamp(5.5rem, 14vw, 9rem); height: auto; opacity: 0; transform: scale(0.96); animation: logo-in 1400ms var(--ease-out) 400ms forwards; }
+  .intro__word { font-size: var(--step--1); letter-spacing: 0.5em; padding-left: 0.5em; opacity: 0; animation: fade-in 1200ms var(--ease-out) 1000ms forwards; }
+  .intro__enter { position: absolute; bottom: clamp(1.5rem, 5vh, 3rem); left: 50%; transform: translateX(-50%); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.85rem 1.6rem; min-height: 44px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; opacity: 0; animation: fade-in 800ms var(--ease-out) 1800ms forwards; transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
+  .intro__enter:hover { border-color: var(--text); background: rgb(239 234 226 / 0.08); }
+  .intro__enter:active { transform: translateX(-50%) scale(0.97); }
+  @keyframes logo-in { to { opacity: 1; transform: none; } }
+  @keyframes fade-in { to { opacity: 1; } }
+
+  /* Reduced motion: no slide, a plain fade, no video */
+  :global([data-intro='reduced']) .intro { transition: opacity 400ms ease; }
+  :global([data-intro='reduced']) .intro.is-leaving { transform: none; opacity: 0; }
+  :global([data-intro='reduced']) .intro__video { display: none; }
+  :global([data-intro='reduced']) .intro { background: var(--ink) url('/media/hero/hero-poster.webp') center / cover no-repeat; }
+  @media (prefers-reduced-motion: reduce) {
+    .intro__logo, .intro__word, .intro__enter { animation: none; opacity: 1; transform: none; }
+    .intro__enter { transform: translateX(-50%); }
+  }
+</style>
+
+<script>
+  const html = document.documentElement;
+  const intro = document.getElementById('intro') as HTMLElement | null;
+  const site = document.getElementById('site') as HTMLElement | null;
+  const mode = html.getAttribute('data-intro');
+
+  if (intro && mode) {
+    site?.setAttribute('inert', '');
+    document.body.style.overflow = 'hidden';
+
+    const video = intro.querySelector('video') as HTMLVideoElement;
+    const conn = (navigator as any).connection;
+    const saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+    if (mode === 'on' && !saveData) {
+      const small = matchMedia('(max-width: 767px)').matches;
+      video.src = (small ? video.dataset.srcSm : video.dataset.srcLg) as string;
+      video.addEventListener('playing', () => video.classList.add('is-ready'), { once: true });
+      video.play().catch(() => {});
+    }
+
+    let done = false;
+    const close = () => {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem('st-intro', '1'); } catch (e) {}
+      intro.classList.add('is-leaving');
+      const finish = () => {
+        intro.hidden = true;
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        html.removeAttribute('data-intro');
+        document.body.style.overflow = '';
+        site?.removeAttribute('inert');
+        const main = document.getElementById('main');
+        main?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      };
+      const ms = mode === 'reduced' ? 400 : 900;
+      intro.addEventListener('transitionend', finish, { once: true });
+      setTimeout(finish, ms + 150);
+    };
+
+    const auto = setTimeout(close, mode === 'reduced' ? 3000 : 5000);
+    const go = () => { clearTimeout(auto); close(); };
+
+    document.getElementById('intro-enter')?.addEventListener('click', go);
+    window.addEventListener('wheel', go, { passive: true, once: true });
+    let startY = 0;
+    window.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (Math.abs(e.touches[0].clientY - startY) > 20) go(); }, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (['Escape', 'ArrowDown', 'PageDown', ' '].includes(e.key)) go();
+    });
+  }
+</script>
