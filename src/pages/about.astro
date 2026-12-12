@@ -62,9 +62,9 @@ import Site from '../layouts/Site.astro';
   .cover { position: relative; height: clamp(17rem, 34vw, 28rem); overflow: hidden; background: var(--surface); }
   .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
   .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(10 10 10 / 0.55), transparent 35%, rgb(10 10 10 / 0.25)); }
-  .hero2 { display: grid; gap: 1.75rem; justify-items: start; margin-top: calc(var(--av) / -2); position: relative; z-index: 1; --av: 9rem; }
+  .hero2 { display: grid; gap: 1.75rem; justify-items: stretch; margin-top: calc(var(--av) / -2); position: relative; z-index: 1; --av: 9rem; }
   @media (min-width: 48rem) { .hero2 { --av: 11.5rem; } }
-  .portrait { width: var(--av); margin: 0; border: clamp(5px, 0.7vw, 8px) solid #f2ede4; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--surface); aspect-ratio: 1; }
+  .portrait { width: var(--av); margin: 0 auto; border: clamp(5px, 0.7vw, 8px) solid #f2ede4; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--surface); aspect-ratio: 1; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .behind { padding-bottom: var(--section); }
   .behind__title { font-size: var(--step-title); letter-spacing: 0.005em; margin-bottom: 2rem; }
