@@ -2,7 +2,10 @@
 import Site from '../layouts/Site.astro';
 ---
 <Site title="Sobre mí — SILENTTIDE" description="SILENTTIDE es mi marca personal: fotógrafo, cinematógrafo y director creativo en Costa Rica, con cinco años de oficio.">
-  <section class="page-hero" aria-labelledby="t">
+  <section class="page-hero about-hero" aria-labelledby="t">
+    <div class="cover">
+      <img src="/media/hero/hero-poster.webp" width="1920" height="1080" alt="Toma aérea con dron sobre las olas" fetchpriority="high" />
+    </div>
     <div class="wrap hero2">
       <figure class="portrait">
         <img src="/media/me/me-circle.webp" width="900" height="900" alt="Retrato de Joshua Madriz" fetchpriority="high" />
@@ -55,8 +58,13 @@ import Site from '../layouts/Site.astro';
   .pillars h2 { font-size: var(--step-2); margin-bottom: 0.4rem; }
   .pillars p { color: var(--text-muted); max-width: 28rem; }
   @media (min-width: 60rem) { .body__grid { grid-template-columns: 1.2fr 1fr; } }
-  .hero2 { display: grid; gap: 1.75rem; justify-items: start; }
-  .portrait { width: 8rem; margin: 0; border: 3px solid #f2ede4; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--surface); aspect-ratio: 1; }
+  .about-hero { padding-top: 0; }
+  .cover { position: relative; height: clamp(17rem, 34vw, 28rem); overflow: hidden; background: var(--surface); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(10 10 10 / 0.55), transparent 35%, rgb(10 10 10 / 0.25)); }
+  .hero2 { display: grid; gap: 1.75rem; justify-items: stretch; margin-top: calc(var(--av) / -2); position: relative; z-index: 1; --av: 9rem; }
+  @media (min-width: 48rem) { .hero2 { --av: 11.5rem; } }
+  .portrait { width: var(--av); margin: 0 auto; border: clamp(5px, 0.7vw, 8px) solid #f2ede4; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--surface); aspect-ratio: 1; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .behind { padding-bottom: var(--section); }
   .behind__title { font-size: var(--step-title); letter-spacing: 0.005em; margin-bottom: 2rem; }
@@ -68,7 +76,6 @@ import Site from '../layouts/Site.astro';
   .behind__grid figure:nth-child(3) { grid-column: span 2; aspect-ratio: 16 / 10; }
   @media (min-width: 48rem) {
     .behind__grid { grid-template-columns: repeat(6, 1fr); }
-    .b-wide { grid-column: span 4; aspect-ratio: 16 / 10; }
     .b-tall, .behind__grid figure:nth-child(3) { grid-column: span 2; aspect-ratio: 4 / 5; }
     .b-wide { grid-column: span 3; }
   }
